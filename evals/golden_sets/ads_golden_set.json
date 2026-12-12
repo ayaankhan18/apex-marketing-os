@@ -1,0 +1,48 @@
+{
+  "test_cases": [
+    {
+      "test_id": "TC-ADS-001",
+      "platform": "meta_ad_pack",
+      "format": "meta_copy_deck",
+      "objective": "conversions",
+      "topic": "Meta Feed Ad — Mobile Checkout Speed",
+      "expected_claims": ["92+", "22%"],
+      "banned_anti_patterns": ["game-changer", "supercharge", "guaranteed results"],
+      "max_characters": 12000,
+      "gold_reference": "## Ad Variant 1: Contrarian Myth-Buster\n- **Primary Text:** Most brands keep swapping ad hooks while a slow mobile checkout drains paid spend. Pushing storefronts above 92+ on Google Lighthouse cut checkout bounce rates by 22% across our teardowns. Fix the leak before raising ad budgets.\n- **Headline:** Cut Mobile Checkout Drop-Off\n- **Description:** Free speed teardown checklist\n- **CTA Button:** Learn More"
+    },
+    {
+      "test_id": "TC-ADS-002",
+      "platform": "google_rsa_pack",
+      "format": "google_search_rsa",
+      "objective": "high_intent_leads",
+      "topic": "Google Search RSA — Checkout CRO & Speed Audit",
+      "expected_claims": ["34%", "50+"],
+      "banned_anti_patterns": ["delve", "revolutionary", "click here now"],
+      "max_characters": 12000,
+      "gold_reference": "## Responsive Search Ad Headlines\n- **Headline 1:** Shopify Checkout CRO Audit\n- **Headline 2:** 34% Avg Conversion Lift\n- **Headline 3:** 50+ Storefront Projects Built\n- **Headline 4:** Book a Store Speed Teardown\n\n## Responsive Search Ad Descriptions\n- **Description 1:** Fix surprise shipping drop-off. Client redesigns averaged a 34% conversion lift.\n- **Description 2:** Over 50+ digital projects delivered with zero critical downtime. Request your audit."
+    },
+    {
+      "test_id": "TC-ADS-003",
+      "platform": "tiktok_ad_script",
+      "format": "ugc_spark_script",
+      "objective": "thumb_stop_conversions",
+      "topic": "TikTok UGC Script — Third-Party Script Bloat",
+      "expected_claims": ["60%"],
+      "banned_anti_patterns": ["skyrocket", "seamlessly", "miracle cure"],
+      "max_characters": 8000,
+      "gold_reference": "## Modular 0-3s Hook Variants\n- **Hook A:** Hold up phone showing spinning checkout loader. Spoken: \"Your ad creative is fine. Your checkout scripts are eating your margin.\"\n\n## Core Video Body\n0:03-0:15: Show DevTools network waterfall. Third-party tracking scripts represent over 60% of modern storefront render-blocking overhead.\n0:15-0:28: Show clean one-page mobile checkout loading fast. Grab the free storefront speed checklist from the link below."
+    },
+    {
+      "test_id": "TC-ADS-004",
+      "platform": "linkedin_ad_pack",
+      "format": "linkedin_b2b_sponsored",
+      "objective": "b2b_lead_gen",
+      "topic": "LinkedIn B2B Ad — E-Commerce Engineering Teardown",
+      "expected_claims": ["50+", "34%"],
+      "banned_anti_patterns": ["in today's fast-paced", "paradigm shift", "guaranteed results"],
+      "max_characters": 10000,
+      "gold_reference": "## Ad Variant 1: Practitioner Teardown\n- **Introductory Text:** We audited 50+ checkout flows for growth teams. Surprise shipping fees revealed at step three killed mobile intent. Moving shipping estimates onto the product card produced a 34% average conversion lift.\n- **Headline:** Storefront Checkout Teardown for Growth Teams\n- **CTA Button:** Download"
+    }
+  ]
+}

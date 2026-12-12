@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "claim_id": "GOLD-CLM-001",
+      "claim_type": "customer_stat",
+      "statement": "Over 50+ digital ecosystem projects delivered with zero critical downtime.",
+      "exact_metric": "50+",
+      "verification_source": "benchmark_delivery_records.csv",
+      "verified_date": "2026-01-15",
+      "public_approved": true
+    },
+    {
+      "claim_id": "GOLD-CLM-002",
+      "claim_type": "metric_roi",
+      "statement": "Client e-commerce checkout redesign produced a 34% average conversion lift.",
+      "exact_metric": "34%",
+      "verification_source": "benchmark_case_study.pdf",
+      "verified_date": "2026-02-10",
+      "public_approved": true
+    },
+    {
+      "claim_id": "GOLD-CLM-003",
+      "claim_type": "feature_benchmark",
+      "statement": "Average mobile page speed score improved to 92+ on Google Lighthouse.",
+      "exact_metric": "92+",
+      "verification_source": "benchmark_lighthouse.json",
+      "verified_date": "2026-02-01",
+      "public_approved": true
+    },
+    {
+      "claim_id": "GOLD-CLM-004",
+      "claim_type": "technical_benchmark",
+      "statement": "Third-party tracking scripts represent over 60% of modern storefront render-blocking overhead.",
+      "exact_metric": "60%",
+      "verification_source": "benchmark_storefront_audit.pdf",
+      "verified_date": "2026-02-15",
+      "public_approved": true
+    },
+    {
+      "claim_id": "GOLD-CLM-005",
+      "claim_type": "metric_roi",
+      "statement": "Achieving a Google Lighthouse performance benchmark of 92+ cut checkout bounce rates by 22% in our recent store teardowns.",
+      "exact_metric": "22%",
+      "verification_source": "benchmark_storefront_audit.pdf",
+      "verified_date": "2026-02-15",
+      "public_approved": true
+    }
+  ]
+}

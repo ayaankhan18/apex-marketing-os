@@ -1,0 +1,41 @@
+{
+  "suite_name": "Apex Brand Architecture Golden Evaluation Suite",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "test_id": "TC-BRD-001",
+      "domain": "brand",
+      "task": "Minimum Viable Intake (MVI) 3-Anchor Brand Synthesis",
+      "input": {
+        "offering": "High-performance web architecture & headless e-commerce optimization",
+        "audience_pain": "Bootstrapped founders and operators losing 30%+ mobile checkout conversions due to slow page loads and bloated tech stacks",
+        "primary_cta": "Comment 'AUDIT' to receive a free 5-point storefront latency teardown"
+      },
+      "expected_claims": ["50+", "34%"],
+      "banned_anti_patterns": [
+        "in today's fast-paced world",
+        "delve",
+        "game-changer",
+        "supercharge",
+        "unleash",
+        "paradigm shift"
+      ],
+      "gold_reference": "# Apex Systems — Brand Reference (Global Core)\n\nSingle source of truth for Apex Systems identity, audience, voice, and negative constraints.\n\n---\n\n## 1. Brand Identity & Value Proposition\n- **Core Mission:** Eliminating storefront latency and checkout friction for high-velocity online businesses.\n- **Primary Value Proposition:** We re-engineer web architecture and headless e-commerce storefronts to cut mobile load times under 1.5 seconds, directly lifting checkout completion without increasing ad spend.\n- **Transformation Bridge:** From bloated, sluggish Shopify themes repelling mobile shoppers to deterministic, lightning-fast digital storefronts converting at peak performance.\n\n---\n\n## 2. Target Audience (ICP) & Pain Points\n- **Primary ICP:** Technical Founders and E-Commerce Operators doing $1M–$15M ARR.\n- **Acute Pain Points:** High mobile cart abandonment (68%+), bloated Shopify theme code (>4MB page weights), sluggish server response times, and rising customer acquisition costs.\n- **What They Avoid:** Generic agency jargon, vague branding advice, and opaque development hourly retainers.\n\n---\n\n## 3. Voice & Tone Rules\n- **Core Archetype:** Practitioner Authority (Direct, engineering-grounded, zero fluff).\n- **Cadence:** Short, declarative sentences followed by punchy 1-line insights. Use bullet teardowns for clarity.\n- **Formatting:** Generous whitespace, no wall-of-text paragraphs.\n\n---\n\n## 4. Negative Constraints & Forbidden Buzzwords\n- **Banned Clichés:** Never use 'in today's fast-paced world', 'delve', 'game-changer', 'supercharge', 'unleash', 'elevate', 'seamless', or 'synergy'.\n\n---\n\n## 5. Primary CTAs & DM Anchors\n- **Primary Action:** Comment 'AUDIT' to receive a free 5-point storefront latency teardown.\n- **Secondary Action:** Direct message 'SPEED' to audit your mobile Lighthouse score.",
+      "min_score": 90.0
+    },
+    {
+      "test_id": "TC-BRD-002",
+      "domain": "brand",
+      "task": "Diagnostic Brand Container Compliance Check",
+      "input": "Full diagnostic compliance check against 7-point brand linter",
+      "expected_claims": ["92+"],
+      "banned_anti_patterns": [
+        "cutting-edge",
+        "revolutionize",
+        "dive deep"
+      ],
+      "gold_reference": "# Linear Scale — Brand Reference (Global Core)\n\n---\n\n## 1. Core Positioning\nLinear Scale provides deterministic growth tooling and workflow systems for product-led B2B software companies.\n\n## 2. Target Audience (ICP)\nVP of Product and Head of Growth at Series A-B B2B SaaS startups struggling with user onboarding drop-off.\n\n## 3. Voice Boundaries\nDirect, analytical, authoritative. No fluff, no corporate buzzwords.\n\n## 4. Primary CTA\nBook a 15-minute product onboarding walk-through.\n\n## 5. Banned Words\nZero use of 'game-changer', 'supercharge', 'delve', 'cutting-edge'.",
+      "min_score": 90.0
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ApexResearchDossier",
+  "type": "object",
+  "required": [
+    "topic",
+    "brand_slug",
+    "executive_summary",
+    "voice_of_customer",
+    "competitor_analysis",
+    "awareness_stages",
+    "angle_bank"
+  ],
+  "properties": {
+    "topic": { "type": "string" },
+    "brand_slug": { "type": "string" },
+    "executive_summary": { "type": "string", "minLength": 50 },
+    "voice_of_customer": {
+      "type": "object",
+      "required": ["friction_dealbreakers", "dream_outcomes"],
+      "properties": {
+        "friction_dealbreakers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pain_point", "verbatim_quote", "source"],
+            "properties": {
+              "pain_point": { "type": "string" },
+              "verbatim_quote": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "dream_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["outcome", "verbatim_quote", "source"],
+            "properties": {
+              "outcome": { "type": "string" },
+              "verbatim_quote": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "competitor_analysis": {
+      "type": "object",
+      "required": ["competitor_name", "offer_summary", "vulnerabilities"],
+      "properties": {
+        "competitor_name": { "type": "string" },
+        "offer_summary": { "type": "string" },
+        "vulnerabilities": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "awareness_stages": {
+      "type": "object",
+      "required": ["unaware", "problem_aware", "solution_aware", "product_aware", "most_aware"],
+      "properties": {
+        "unaware": { "type": "string" },
+        "problem_aware": { "type": "string" },
+        "solution_aware": { "type": "string" },
+        "product_aware": { "type": "string" },
+        "most_aware": { "type": "string" }
+      }
+    },
+    "angle_bank": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["archetype", "headline", "awareness_stage"],
+        "properties": {
+          "archetype": { "type": "string" },
+          "headline": { "type": "string" },
+          "awareness_stage": { "type": "string" },
+          "quote_anchor": { "type": "string" }
+        }
+      }
+    }
+  }
+}

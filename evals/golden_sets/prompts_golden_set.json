@@ -1,0 +1,22 @@
+{
+  "suite_name": "Apex Prompt Architecture Evaluation Rubric",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "test_id": "TC-PRM-001",
+      "platform": "linkedin",
+      "task": "Meta-prompt construction from a vague 1-line concept",
+      "input": "Build a prompt to generate high-converting LinkedIn post hooks for a B2B SaaS startup.",
+      "expected_output": "# Role & Identity\nYou are a veteran B2B SaaS growth copywriter and founder ghostwriter with 15+ years of experience.\nYour standard of work is rigorous, direct, and completely free of corporate fluff.\n\n# Objective\nGenerate 5 scroll-stopping opening hook variants for LinkedIn posts.\n\n# Rules\n1. Reason through audience pain points inside <scratchpad> tags before drafting.\n2. Use provocative, contrarian, or data-backed opening statements.\n3. Keep each hook under 2 lines with high whitespace.\n\n# Negative Constraints\nNever use: 'in today's fast-paced world', 'delve', 'supercharge', 'game-changer', 'unleash'.\n\n# Output Format\nDeliver 5 numbered hook options with a 1-sentence strategic rationale for each.",
+      "min_score": 85.0
+    },
+    {
+      "test_id": "TC-PRM-002",
+      "platform": "linkedin",
+      "task": "Antigravity native slash command embedded prompt",
+      "input": "Build an Antigravity agentic campaign prompt with slash commands.",
+      "expected_output": "# Objective\nExecute a multi-channel competitor assault campaign.\n\n# Workflow Execution\n1. Use [/grill-me](slashCommand;grill-me) to interview the founder on offer margins and ICP.\n2. Formulate the technical roadmap with [/plan](slashCommand;plan).\n3. Launch [/teamwork](slashCommand;teamwork) with 3 specialized subagents:\n   - Agent 1: Scrapes competitor pricing via [/browser](slashCommand;browser)\n   - Agent 2: Drafts 5 ad copy angles\n   - Agent 3: Red-teams conversion bottlenecks with [/boost](slashCommand;boost)\n4. Once complete, lock brand rules into permanent memory with [/learn](slashCommand;learn).",
+      "min_score": 85.0
+    }
+  ]
+}

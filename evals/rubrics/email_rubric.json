@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Email Marketing & Deliverability Evaluation Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "platform_limit_compliance",
+      "weight": 25,
+      "description": "Strict adherence to email subject, preview, body, and cold outbound character caps."
+    },
+    {
+      "dimension": "cliche_and_spam_absence",
+      "weight": 25,
+      "description": "Zero corporate AI clichés, spam-trigger phrases, ALL-CAPS hype, or deceptive Re:/Fwd: prefixes."
+    },
+    {
+      "dimension": "claims_integrity",
+      "weight": 25,
+      "description": "All numerical and percentage claims verified strictly in claims_ledger.json."
+    },
+    {
+      "dimension": "readability_and_cta_clarity",
+      "weight": 25,
+      "description": "Mobile-scannable Flesch grade (6.0–9.5), sharp Line 1 hook, and single unmistakable CTA."
+    }
+  ]
+}

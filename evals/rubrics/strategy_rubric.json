@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Strategy Formulation Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "nine_step_coverage",
+      "weight": 25,
+      "description": "Comprehensive presence of all 9 foundational strategic steps (Objectives, Market, Competitors, Brand, Personas, Channel Mix, Messaging, Measurement, Big Bets)."
+    },
+    {
+      "dimension": "evidence_trail_integrity",
+      "weight": 25,
+      "description": "Strict traceability linking Channel Mix (Step 6) and Messaging (Step 7) directly back to diagnostic research (Steps 2, 3, 4, 5)."
+    },
+    {
+      "dimension": "so_what_test_compliance",
+      "weight": 25,
+      "description": "Every metric, statistic, or market observation includes a rigorous 'So What?' tension and concrete strategic implication."
+    },
+    {
+      "dimension": "strategist_authority_and_cliche_absence",
+      "weight": 25,
+      "description": "Authoritative executive prescription with zero tactical copywriter drift (no raw social captions) and complete absence of AI clichés."
+    }
+  ]
+}

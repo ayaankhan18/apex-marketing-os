@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryEntrySpecification",
+  "description": "Validation schema for append-only memory entries (feedback, learnings, experiments).",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "timestamp",
+    "brand_id",
+    "source_type",
+    "rule_text",
+    "evidence_level",
+    "action"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "pattern": "^MEM-[0-9]{4,}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "direct_founder_critique",
+        "performance_drop",
+        "qa_rejection",
+        "experiment_outcome",
+        "contradiction_arbitration"
+      ]
+    },
+    "rule_text": {
+      "type": "string",
+      "description": "Actionable positive or negative behavioral rule."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "voice",
+        "formatting",
+        "hook",
+        "visual",
+        "compliance",
+        "targeting"
+      ]
+    },
+    "evidence_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Evidence rank: 1=Platform/Safety, 2=Analytics, 3=Direct Founder, 4=Repeated Qualitative, 5=Brand Core, 6=Inference."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "BANNED_PHRASE",
+        "MANDATORY_INCLUDE",
+        "STYLE_SHIFT",
+        "FORMAT_PREFERENCE"
+      ]
+    },
+    "supersedes": {
+      "type": "string",
+      "description": "Optional entry_id that this rule invalidates."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "superseded"
+      ],
+      "default": "active"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "archived_at": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "superseded_by": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

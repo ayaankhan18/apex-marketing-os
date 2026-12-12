@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & Secrets
+.env
+.env.*
+
+# Temporary, Cache, and Scratch Directories
+temp/*
+!temp/.gitkeep
+!temp/scratch/
+temp/scratch/*
+!temp/scratch/.gitkeep
+scratch/
+.cache/temp/*
+!.cache/temp/.gitkeep
+.cache/semantic_cards/*
+!.cache/semantic_cards/.gitkeep
+.agents/training-references/.cache/*
+!.agents/training-references/.cache/.gitkeep
+.agents/training-references/temp/*
+!.agents/training-references/temp/.gitkeep
+*.corrupt.*
+*.bak.*
+
+# OS generated
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# User-specific & training outputs
+outputs/
+.agents/training-output/*
+!.agents/training-output/.gitkeep
+
+# Local maintainer / developer workspace (created on demand via `python scripts/dev_mode.py init`)
+.dev/
+
+# Readme Studio live collaboration session pointer (contains private write_token)
+.readme-session.json
+
+

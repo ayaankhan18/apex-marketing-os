@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StatusTrackerSpecification",
+  "description": "Validation schema for project deliverable lifecycle states.",
+  "type": "object",
+  "required": [
+    "project_id",
+    "brand_id",
+    "deliverables"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "deliverable_id",
+          "file_path",
+          "stage",
+          "format",
+          "platform"
+        ],
+        "properties": {
+          "deliverable_id": {
+            "type": "string"
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "qa_rejected",
+              "needs_review",
+              "approved",
+              "scheduled",
+              "published",
+              "performance_logged"
+            ]
+          },
+          "qa_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "human_approved": {
+            "type": "boolean"
+          },
+          "approver_notes": {
+            "type": "string"
+          },
+          "live_url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

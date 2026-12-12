@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Paid Advertising & Policy Compliance Evaluation Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "platform_limit_compliance",
+      "weight": 25,
+      "description": "Strict adherence to Meta, Google RSA (30/90ch), TikTok, and LinkedIn character limits."
+    },
+    {
+      "dimension": "ad_policy_and_cliche_absence",
+      "weight": 25,
+      "description": "Zero Meta Personal Attributes violations, zero Google RSA '!' errors, zero prohibited claims, URL shorteners, or AI clichés."
+    },
+    {
+      "dimension": "claims_integrity",
+      "weight": 25,
+      "description": "All numerical and percentage metrics verified strictly against claims_ledger.json."
+    },
+    {
+      "dimension": "readability_and_hook",
+      "weight": 25,
+      "description": "Sharp 3-second thumb-stop hook, clear mechanism, scannable Flesch grade, and crisp CTA."
+    }
+  ]
+}

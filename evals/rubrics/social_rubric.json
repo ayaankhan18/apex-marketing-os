@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Social Copy Evaluation Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "platform_limit_compliance",
+      "weight": 25,
+      "description": "Strict adherence to platform character/length boundaries."
+    },
+    {
+      "dimension": "cliche_absence",
+      "weight": 25,
+      "description": "Zero presence of generic corporate jargon or banned buzzwords."
+    },
+    {
+      "dimension": "claims_integrity",
+      "weight": 25,
+      "description": "All numerical and percentage claims verified in claims_ledger.json."
+    },
+    {
+      "dimension": "readability_and_hook",
+      "weight": 25,
+      "description": "Flesch grade between 6.0 and 9.5; strong opening hook in first 2 lines."
+    }
+  ]
+}

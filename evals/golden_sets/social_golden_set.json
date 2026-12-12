@@ -1,0 +1,37 @@
+{
+  "test_cases": [
+    {
+      "test_id": "TC-SOC-001",
+      "platform": "x",
+      "format": "single_post",
+      "objective": "education",
+      "topic": "Core Web Vitals Impact on E-Commerce Revenue",
+      "expected_claims": ["92+"],
+      "banned_anti_patterns": ["fast-paced world", "supercharge", "delve"],
+      "max_characters": 280,
+      "gold_reference": "Most brands obsess over ad creative while their mobile site takes 4.2s to load. Getting Google Lighthouse above 92+ cut bounce rates by 22% on our latest Shopify teardown. Speed is the cheapest CAC reduction lever."
+    },
+    {
+      "test_id": "TC-SOC-002",
+      "platform": "linkedin",
+      "format": "single_post",
+      "objective": "conversion",
+      "topic": "Checkout Drop-off Breakdown",
+      "expected_claims": ["34%"],
+      "banned_anti_patterns": ["in today's fast-paced", "game-changer", "revolutionary"],
+      "max_characters": 1500,
+      "gold_reference": "We analyzed 50+ checkout flows last month.\n\nThe single biggest conversion killer isn't price.\nIt's surprise shipping fees revealed at step 3.\n\nWhen we shifted estimated taxes and shipping to the initial product card, mobile checkout completion climbed 34%.\n\n3 friction points to audit today:\n1. Eliminate phone number as a mandatory field.\n2. Enable 1-tap Apple Pay / Google Pay above the fold.\n3. Show clear SSL and guarantee badges under the CTA button.\n\nWhat is your current cart abandonment rate?"
+    },
+    {
+      "test_id": "TC-SOC-003",
+      "platform": "instagram",
+      "format": "carousel",
+      "objective": "education",
+      "topic": "5 Technical Red Flags in Web Projects",
+      "expected_claims": ["50+"],
+      "banned_anti_patterns": ["skyrocket", "delving", "seamlessly"],
+      "max_characters": 2200,
+      "gold_reference": "Slide 1: 5 Red Flags in Your Web Tech Stack That Repel Buyers.\nSlide 2: Flag 1 — Unoptimized 4MB Hero Images.\nSlide 3: Flag 2 — 14 Abandoned Tracking Scripts.\nSlide 4: Flag 3 — Unresponsive Checkout Form Fields on Mobile.\nSlide 5: Flag 4 — Zero Schema Markup for Rich Snippets.\nSlide 6: Flag 5 — Slow Server Response Times (>800ms TTFB).\nSlide 7: Save this teardown before hiring your next developer."
+    }
+  ]
+}

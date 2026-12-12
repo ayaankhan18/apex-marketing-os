@@ -1,0 +1,37 @@
+{
+  "suite_name": "Apex Forensic Research Golden Evaluation Suite",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "test_id": "TC-RES-001",
+      "platform": "research",
+      "domain": "research",
+      "task": "Forensic Review Mining & Competitor Teardown",
+      "input": "Mine customer reviews for botanical scalp care and evaluate Leading Category Incumbent",
+      "banned_anti_patterns": [
+        "in today's fast-paced world",
+        "delve",
+        "game-changer",
+        "supercharge",
+        "unleash"
+      ],
+      "gold_reference": "# Forensic Market & Competitor Intelligence: Botanical Scalp Relief\n\n## 1. Executive Summary\nAnalysis of verified customer reviews reveals acute consumer dissatisfaction with synthetic chemical formulations that strip natural hair oils. Strong market demand exists for clinical botanical formulations that solve chronic flaking without damaging the scalp barrier.\n\n## 2. Voice-of-Customer Review Mining\n### A. The Friction Ledger (1★ & 2★ Pains)\n- Pain Point: Scalp Dryness & Burning\n  Verbatim Quote: *\"I used this for 2 weeks and it completely dried out my scalp, felt like straw.\"* [Amazon Verified 1★ Review]\n- Pain Point: Broken Packaging\n  Verbatim Quote: *\"The pump dispenser broke on day 2 and leaked all over my shower shelf.\"* [Trustpilot 1★ Review]\n\n### B. The Payoff Ledger (5★ Dream Outcomes)\n- Desired Outcome: Visible Flake Elimination\n  Verbatim Quote: *\"After trying four chemical brands this finally cleared my dandruff without stripping my hair.\"* [Amazon Verified 5★ Review]\n- Desired Outcome: Confidence Restoration\n  Verbatim Quote: *\"I can finally wear black crewneck shirts again without brushing off flakes every 20 minutes.\"* [Verified Buyer 5★ Review]\n\n## 3. Competitor Intelligence: Leading Category Incumbent\n- Offer Structure: $38 per bottle, rigid 14-day return window on unopened items only.\n- Documented Vulnerabilities:\n  - 42% of 1-star reviews cite severe scalp dryness after 10 days of use.\n  - Hidden subscription terms making cancellation difficult.\n  - Use of synthetic perfumes to mask chemical odor.\n\n## 4. Schwartz 5 Stages of Customer Awareness\n- Unaware: Daily washing with harsh sulfates actually increases rebound oiliness and flaking.\n- Problem-Aware: Experiencing visible scalp flaking and itchiness despite using commercial shampoos.\n- Solution-Aware: Learning why cold-pressed active tea tree targets Malassezia yeast without stripping lipids.\n- Product-Aware: Evaluating clinical trial results and third-party purity certificates.\n- Most Aware: Ready to order with the 30-day zero-risk trial offer.\n\n## 5. Ad Angles & Hooks\n1. Contrarian: Why washing your hair every single morning makes your flakes worse.\n2. Us vs Incumbent: Why shoppers are ditching 2% chemical zinc for active cold-pressed tea tree.\n3. Cost of Inaction: What happens to hair follicles after 6 months of chronic untreated inflammation.",
+      "min_score": 90.0
+    },
+    {
+      "test_id": "TC-RES-002",
+      "platform": "research",
+      "domain": "research",
+      "task": "Enterprise Workflow Automation Competitor Audit",
+      "input": "Audit competitor CloudFlow and extract enterprise customer friction",
+      "banned_anti_patterns": [
+        "in today's fast-paced world",
+        "delve",
+        "game-changer",
+        "supercharge"
+      ],
+      "gold_reference": "# Forensic Market & Competitor Intelligence: Enterprise Workflow Automation\n\n## 1. Executive Summary\nEnterprise engineering leads are experiencing severe fatigue from opaque seat-based pricing models and complex multi-week onboarding pipelines. A massive opportunity exists for transparent usage-based automation with self-healing script capabilities.\n\n## 2. Voice-of-Customer Review Mining\n### A. The Friction Ledger (1★ & 2★ Pains)\n- Pain Point: Surprise Overage Billing\n  Verbatim Quote: *\"We got hit with a $12,000 overage bill because their step counter counted retry loops as active executions.\"* [G2 Enterprise 1★ Review]\n- Pain Point: Brittle Connector Breakage\n  Verbatim Quote: *\"Every time our CRM updates their API, three core workflow pipelines fail silently without alerting.\"* [TrustRadius 2★ Review]\n\n### B. The Payoff Ledger (5★ Dream Outcomes)\n- Desired Outcome: Zero-Downtime Reliability\n  Verbatim Quote: *\"Our ops team hasn't received a single midnight webhook failure alert in 90 days.\"* [G2 5★ Review]\n\n## 3. Competitor Intelligence: CloudFlow Enterprise\n- Offer Structure: $1,200/month minimum contract with mandatory $5,000 professional onboarding.\n- Documented Vulnerabilities:\n  - Opaque billing mechanics causing procurement friction.\n  - Lack of local developer sandbox testing.\n\n## 4. Schwartz 5 Stages of Customer Awareness\n- Unaware: Teams spend an average of 14 engineering hours per week manually patching broken webhook connectors.\n- Problem-Aware: Frustrated by silent automation failures that lose enterprise sales leads.\n- Solution-Aware: Comparing centralized workflow engines vs decentralized custom scripts.\n- Product-Aware: Reviewing SOC-2 Type II audit reports and self-healing error recovery metrics.\n- Most Aware: 14-day production sandbox migration guarantee.",
+      "min_score": 90.0
+    }
+  ]
+}

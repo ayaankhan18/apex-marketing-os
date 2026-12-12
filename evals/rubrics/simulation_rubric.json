@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Real-Life Market Simulation & Deliberation Council Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "executive_council_coverage",
+      "weight": 30,
+      "description": "Comprehensive multi-perspective evaluation spanning CMO (brand equity), Media Buyer (hook velocity/CTR), and Consumer Psychologist (subconscious friction)."
+    },
+    {
+      "dimension": "skeptical_buyer_objections",
+      "weight": 25,
+      "description": "Realistic adversarial customer resistance testing, 3-second scroll verdict, pricing skepticism, and believability friction."
+    },
+    {
+      "dimension": "concrete_redlines_and_rewrites",
+      "weight": 25,
+      "description": "Actionable, line-by-line redlines replacing friction points and absolute assertions with high-converting, compliant rewrites."
+    },
+    {
+      "dimension": "cliche_absence_and_compliance",
+      "weight": 20,
+      "description": "Strict enforcement of regulatory standards (ASCI, FTC, FDA) and complete absence of AI marketing clichés."
+    }
+  ]
+}

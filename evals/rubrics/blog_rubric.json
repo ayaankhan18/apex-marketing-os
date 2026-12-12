@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Long-Form SEO Blog Evaluation Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "heading_and_seo_structure",
+      "weight": 25,
+      "description": "Clear H1/H2/H3 semantic hierarchy, proper length, and keyword alignment."
+    },
+    {
+      "dimension": "cliche_absence",
+      "weight": 25,
+      "description": "Zero presence of generic corporate jargon, AI buzzwords ('delve', 'elevate', 'supercharge')."
+    },
+    {
+      "dimension": "claims_integrity",
+      "weight": 25,
+      "description": "All numerical and percentage claims verified in claims_ledger.json."
+    },
+    {
+      "dimension": "readability_and_flow",
+      "weight": 25,
+      "description": "Flesch grade between 8.0 and 12.0; strong technical depth and authoritative tone."
+    }
+  ]
+}

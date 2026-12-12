@@ -1,0 +1,20 @@
+{
+  "vault_name": "Apex Sovereign Master Prompt Library",
+  "version": "1.0.0",
+  "access_level": "admin_only",
+  "strict_immutability": true,
+  "allow_ai_overwrite": false,
+  "supported_categories": [
+    "marketing",
+    "system",
+    "creative",
+    "media",
+    "coding",
+    "agents",
+    "teaching"
+  ],
+  "inbox_path": ".agents/prompt-library/inbox",
+  "vault_path": ".agents/prompt-library/vault",
+  "index_path": ".agents/prompt-library/INDEX.md",
+  "author": "founder"
+}

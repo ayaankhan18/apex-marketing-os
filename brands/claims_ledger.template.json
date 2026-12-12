@@ -1,0 +1,13 @@
+{
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "claim_type": "metric_roi",
+      "statement": "[Documented client result or ROI metric, e.g. 'Reduced mobile checkout friction by 30%']",
+      "exact_metric": "[e.g. '30%']",
+      "verification_source": "[e.g. 'case_study_q4.pdf']",
+      "verified_date": "[e.g. '2026-01-01']",
+      "public_approved": true
+    }
+  ]
+}

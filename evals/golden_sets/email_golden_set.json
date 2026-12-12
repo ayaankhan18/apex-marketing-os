@@ -1,0 +1,37 @@
+{
+  "test_cases": [
+    {
+      "test_id": "TC-EML-001",
+      "platform": "email_body",
+      "format": "welcome_email",
+      "objective": "activation",
+      "topic": "Welcome Email — Storefront Speed Teardown",
+      "expected_claims": ["92+", "22%"],
+      "banned_anti_patterns": ["fast-paced world", "supercharge", "delve", "ACT NOW"],
+      "max_characters": 2500,
+      "gold_reference": "Subject: Your storefront speed checklist is inside\n\nHi {{first_name}},\n\nThanks for joining. Most e-commerce teams pour budget into new ad creative while their mobile checkout takes four seconds to load.\n\nWhen we pushed mobile pages above 92+ on Google Lighthouse, checkout bounce rates dropped 22% across our recent store teardowns.\n\nStart with the 3-step audit checklist here: https://example.com/checklist\n\nReply with your store URL if you want me to flag your single slowest script this week.\n\nBest,\nAlex"
+    },
+    {
+      "test_id": "TC-EML-002",
+      "platform": "email_body",
+      "format": "abandoned_cart_recovery",
+      "objective": "conversion",
+      "topic": "Checkout Recovery — Surprise Fees & Friction Fix",
+      "expected_claims": ["34%", "50+"],
+      "banned_anti_patterns": ["game-changer", "revolutionary", "FREE!!!"],
+      "max_characters": 2500,
+      "gold_reference": "Subject: Left something in your audit cart?\n\nHi {{first_name}},\n\nYou were one step away from booking your checkout teardown.\n\nAcross 50+ client store projects, the number one conversion leak was surprise shipping fees revealed at the final step. Fixing that layout lifted mobile checkout completion by 34%.\n\nYour reserved slot is still open here: https://example.com/resume\n\nHave a question about scope or turnaround? Hit reply and I will answer directly.\n\nBest,\nAlex"
+    },
+    {
+      "test_id": "TC-EML-003",
+      "platform": "cold_email",
+      "format": "cold_outbound_touch_1",
+      "objective": "reply_generation",
+      "topic": "B2B Cold Outbound — Third-Party Script Bloat",
+      "expected_claims": ["60%"],
+      "banned_anti_patterns": ["skyrocket", "seamlessly", "100% guaranteed"],
+      "max_characters": 900,
+      "gold_reference": "Subject: mobile script weight on {{company}}\n\nHi {{first_name}},\n\nNoticed 12 third-party tags firing before first paint on {{company}}'s product pages.\n\nThird-party tracking scripts account for over 60% of render-blocking overhead on most modern storefronts we audit.\n\nWorth sending a 2-minute breakdown of the three scripts slowing mobile checkout down?\n\nBest,\nAlex\n\n(Reply 'no' if this isn't on your radar.)"
+    }
+  ]
+}

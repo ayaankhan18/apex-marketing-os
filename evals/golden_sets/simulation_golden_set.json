@@ -1,0 +1,37 @@
+{
+  "suite_name": "Apex Real-Life Simulation Golden Evaluation Suite",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "test_id": "TC-SIM-001",
+      "platform": "simulation",
+      "domain": "simulation",
+      "task": "D2C Paid Campaign Expert Council Deliberation",
+      "input": "Simulate expert council and skeptical buyer reaction to cold-pressed scalp care ad hook",
+      "banned_anti_patterns": [
+        "in today's fast-paced world",
+        "delve",
+        "game-changer",
+        "supercharge",
+        "unleash"
+      ],
+      "gold_reference": "# Real-Life Market Simulation Verdict: Scalp Relief Campaign\n**Date:** 2026-11-21 12:00:00 UTC  \n**Overall Commercial Readiness Score:** 92/100  \n**Status:** APPROVED FOR LAUNCH  \n\n---\n\n## 1. Executive Council Evaluation\n\n### A. Chief Marketing Officer (`cmo.md`)\n- **Score:** 94/100\n- **Assessment:** Clear category wedge positioning botanical active extracts against synthetic incumbents.\n- **Key Observation:** Strong defensive moat anchored in verified ingredient sourcing.\n\n### B. Head of Performance (`media-buyer.md`)\n- **Score:** 90/100\n- **Assessment:** The split-screen visual hook has high thumb-stop probability for 4:5 Instagram reels.\n- **Key Observation:** Expected CTR range 2.4% to 3.1% on cold prospecting audiences.\n\n### C. Consumer Psychologist (`psychologist.md`)\n- **Score:** 92/100\n- **Assessment:** Directly relieves the social anxiety of visible dandruff in professional settings.\n- **Key Observation:** Solves the core emotional fear of embarrassment before meetings.\n\n### D. Compliance Officer (`compliance.md`)\n- **Score:** 92/100\n- **Assessment:** Compliant with FTC/ASCI cosmetics standards; avoids disease cure claims.\n- **Key Observation:** Replaces absolute cure statements with defensible botanical efficacy data.\n\n---\n\n## 2. Skeptical Customer Reaction (`skeptical-buyer.md`)\n- **3-Second Scroll Verdict:** Stopped Scroll\n- **Primary Objection:** 'Will this leave an oily residue like ordinary natural hair oils?'\n- **The Believability Test:** Resolved by displaying fast-absorbing lab viscosity test.\n\n---\n\n## 3. Mandatory Redlines & High-Converting Rewrites\n\n| Section / Line | Current Copy (Friction Point) | Council Rewrite (High-Converting & Compliant) | Reason for Change |\n|---|---|---|---|\n| Headline | *\"Supercharge your scalp health\"* | *\"The 3-minute evening routine that eliminated visible flakes for 140 testers\"* | Replaces buzzword with concrete social proof |\n| Guarantee | *\"100% cure for dandruff\"* | *\"Visible relief in 14 days or 100% money-back guarantee\"* | Ensures statutory compliance and overcomes skepticism |",
+      "min_score": 90.0
+    },
+    {
+      "test_id": "TC-SIM-002",
+      "platform": "simulation",
+      "domain": "simulation",
+      "task": "B2B Enterprise SaaS Pitch Deck Deliberation",
+      "input": "Simulate executive council review for DataCore Analytics pipeline latency pitch",
+      "banned_anti_patterns": [
+        "in today's fast-paced world",
+        "delve",
+        "game-changer",
+        "supercharge"
+      ],
+      "gold_reference": "# Real-Life Market Simulation Verdict: DataCore Enterprise Pitch\n**Date:** 2026-11-21 12:00:00 UTC  \n**Overall Commercial Readiness Score:** 95/100  \n**Status:** APPROVED FOR LAUNCH  \n\n---\n\n## 1. Executive Council Evaluation\n\n### A. Chief Marketing Officer (`cmo.md`)\n- **Score:** 95/100\n- **Assessment:** Sharp enterprise positioning against complex legacy warehouse appliances.\n- **Key Observation:** Clear categorization as decoupled event-driven fabric.\n\n### B. Head of Performance (`media-buyer.md`)\n- **Score:** 92/100\n- **Assessment:** High-converting LinkedIn lead-gen angles targeting VP of Data Engineering.\n- **Key Observation:** Direct ROI calculator visual drives high qualified demo requests.\n\n### C. Consumer Psychologist (`psychologist.md`)\n- **Score:** 96/100\n- **Assessment:** Directly addresses the data engineering fear of middle-of-the-night pipeline crashes.\n- **Key Observation:** Positions the buyer as a high-reliability technical hero to executive leadership.\n\n### D. Compliance Officer (`compliance.md`)\n- **Score:** 97/100\n- **Assessment:** SOC-2 Type II audit proof and GDPR/DPDP data boundary compliance prominently displayed.\n- **Key Observation:** Zero legal liability in cloud transit architecture.\n\n---\n\n## 2. Skeptical Customer Reaction (`skeptical-buyer.md`)\n- **3-Second Scroll Verdict:** Stopped Scroll\n- **Primary Objection:** 'Migration downtime will break our active production pipelines.'\n- **The Believability Test:** Addressed by the 15-minute parallel shadow ingestion proof.\n\n---\n\n## 3. Mandatory Redlines & High-Converting Rewrites\n\n| Section / Line | Current Copy (Friction Point) | Council Rewrite (High-Converting & Compliant) | Reason for Change |\n|---|---|---|---|\n| Slide 3 Hero | *\"Revolutionary data infrastructure\"* | *\"Cut ETL pipeline lag from 4 hours to 400ms with zero warehouse rebuild\"* | Replaces empty hype with verifiable latency claim |\n| Offer CTA | *\"Contact sales for custom pricing\"* | *\"Run a 14-day production sandbox on your own data with zero credit card\"* | Eliminates enterprise procurement friction |",
+      "min_score": 90.0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Universal Prompt Architecture Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "system_role_and_mission_clarity",
+      "weight": 25,
+      "description": "Clear role identity, bounded context, and step-by-step reasoning protocol."
+    },
+    {
+      "dimension": "negative_guardrails_and_cliche_absence",
+      "weight": 25,
+      "description": "Explicit negative boundaries, anti-patterns, and zero generic marketing fluff."
+    },
+    {
+      "dimension": "few_shot_and_schema_enforcement",
+      "weight": 25,
+      "description": "Output schema enforcement (Markdown/JSON) and high-signal demonstration pairs."
+    },
+    {
+      "dimension": "conciseness_and_token_efficiency",
+      "weight": 25,
+      "description": "Token efficiency without loss of behavioral steering."
+    }
+  ]
+}

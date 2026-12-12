@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Forensic Research & Competitor Intelligence Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "voc_extraction_integrity",
+      "weight": 30,
+      "description": "Authentic Voice-of-Customer extraction with explicit friction dealbreakers (1★/2★) and payoff outcomes (5★) with verbatim quotes."
+    },
+    {
+      "dimension": "competitor_vulnerability_depth",
+      "weight": 25,
+      "description": "Forensic deconstruction of competitor offers, pricing, and specific actionable vulnerability vectors."
+    },
+    {
+      "dimension": "awareness_stage_alignment",
+      "weight": 25,
+      "description": "Comprehensive mapping across all 5 Schwartz customer awareness stages (Unaware through Most Aware)."
+    },
+    {
+      "dimension": "cliche_absence_and_grounding",
+      "weight": 20,
+      "description": "Zero AI marketing clichés ('In today's fast-paced world', 'game-changer', 'supercharge') and strict absence of fabricated data."
+    }
+  ]
+}

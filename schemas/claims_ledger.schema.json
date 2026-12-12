@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClaimsLedgerSpecification",
+  "description": "Deterministic validation schema for Brand factual claims and statistical proof points.",
+  "type": "object",
+  "required": [
+    "claims"
+  ],
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "claim_type",
+          "statement",
+          "exact_metric",
+          "verification_source",
+          "verified_date",
+          "public_approved"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]+$"
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "metric_roi",
+              "case_study",
+              "feature_benchmark",
+              "customer_stat",
+              "award_recognition",
+              "technical_benchmark"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "description": "The exact approved factual proposition."
+          },
+          "exact_metric": {
+            "type": "string",
+            "description": "Extracted numerical token, e.g. '312%', '$1.2M', '45 days'."
+          },
+          "verification_source": {
+            "type": "string",
+            "description": "URL or internal file path proving this claim."
+          },
+          "verified_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "public_approved": {
+            "type": "boolean",
+            "description": "Whether this claim is approved for external marketing assets."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

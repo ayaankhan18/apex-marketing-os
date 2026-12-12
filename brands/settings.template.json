@@ -1,0 +1,28 @@
+{
+  "brand_slug": "[brand-slug]",
+  "brand_name": "[Brand Name]",
+  "default_model": "gemini-2.5-pro",
+  "aspect_ratios": {
+    "instagram_feed": "4:5",
+    "instagram_story_reel": "9:16",
+    "linkedin_post": "1:1",
+    "x_landscape": "16:9",
+    "carousel_slide": "4:5"
+  },
+  "content_limits": {
+    "instagram_caption_max": 2200,
+    "linkedin_post_optimal": 1300,
+    "x_post_max": 280,
+    "reel_duration_target_seconds": 45,
+    "carousel_max_slides": 10
+  },
+  "platform_priority": [
+    "linkedin",
+    "x",
+    "instagram",
+    "threads",
+    "youtube_shorts"
+  ],
+  "default_hashtags": [],
+  "enforce_claims_verification": true
+}

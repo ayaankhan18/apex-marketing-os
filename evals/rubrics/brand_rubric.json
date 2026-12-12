@@ -1,0 +1,27 @@
+{
+  "rubric_name": "Apex Brand Architecture Diagnostic Rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "criteria": [
+    {
+      "dimension": "icp_specificity",
+      "weight": 25.0,
+      "description": "Explicitly defined target audience personas, buyer job titles, and acute friction points in brand.md."
+    },
+    {
+      "dimension": "cta_specificity",
+      "weight": 25.0,
+      "description": "Actionable, conversion-focused primary calls-to-action specified without vague generic filler."
+    },
+    {
+      "dimension": "cliche_absence",
+      "weight": 25.0,
+      "description": "Zero presence of the 17 banned AI corporate buzzwords or generic filler in brand identity files."
+    },
+    {
+      "dimension": "claims_grounding",
+      "weight": 25.0,
+      "description": "Presence of verified numerical proof points, case benchmarks, and claims ledger synchronization."
+    }
+  ]
+}

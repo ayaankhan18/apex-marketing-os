@@ -1,0 +1,22 @@
+{
+  "test_cases": [
+    {
+      "test_id": "TC-BLOG-001",
+      "platform": "blog_wordpress",
+      "format": "long_form_article",
+      "objective": "education",
+      "topic": "Why Mobile Speed Directly Dictates E-Commerce Conversion Rates",
+      "expected_claims": ["92+", "34%"],
+      "banned_anti_patterns": [
+        "in today's world",
+        "in today's fast-paced",
+        "when it comes to",
+        "it's no secret that",
+        "game-changer",
+        "supercharge",
+        "delve"
+      ],
+      "gold_reference": "# Why Mobile Speed Directly Dictates E-Commerce Conversion Rates\n\nMost founders spend months testing button colors while their mobile store takes 4.5 seconds to become interactive. By the time a mobile shopper waits for hero assets and third-party trackers to load, half the traffic has already bounced.\n\n### Key Takeaways\n- Every 100ms of mobile latency reduction drives measurable conversion lift.\n- Third-party tracking scripts represent over 60% of modern storefront render-blocking overhead.\n- Achieving a Google Lighthouse performance benchmark of 92+ cut checkout bounce rates by 22% in our recent store teardowns.\n- Moving social proof above the mobile fold boosted final checkout completion by 34%.\n\n## What is Mobile Store Latency?\nMobile store latency is the total round-trip time between a shopper tapping a link and the screen becoming fully interactive. It is governed primarily by Largest Contentful Paint (LCP) and Interaction to Next Paint (INP).\n\n## Why Core Web Vitals Matter for Revenue\nGoogle measures real user experience metrics directly through Chrome User Experience Reports (CrUX). A slow mobile score drops search visibility while simultaneously increasing your paid acquisition costs across Meta and Google Ads."
+    }
+  ]
+}

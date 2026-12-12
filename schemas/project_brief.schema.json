@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjectBriefSpecification",
+  "description": "Standard schema for task brief input contracts across all Apex Marketing OS domain skills.",
+  "type": "object",
+  "required": [
+    "project_id",
+    "brand_id",
+    "skill_domain",
+    "target_platform",
+    "objective",
+    "target_audience",
+    "core_offer_or_topic",
+    "deliverable_format"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "brand_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "skill_domain": {
+      "type": "string",
+      "enum": [
+        "apex-social",
+        "apex-blog",
+        "apex-brand",
+        "apex-strategy",
+        "apex-prompt",
+        "apex-asset-engine",
+        "apex-self-heal",
+        "apex-ads",
+        "apex-email"
+      ]
+    },
+    "target_platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "linkedin",
+        "x",
+        "threads",
+        "facebook",
+        "tiktok",
+        "youtube_shorts",
+        "google_ads",
+        "meta_ads",
+        "email_klaviyo",
+        "email_activecampaign",
+        "blog_wordpress",
+        "blog_ghost"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "enum": [
+        "awareness",
+        "lead_generation",
+        "education",
+        "retargeting",
+        "conversion"
+      ]
+    },
+    "target_audience": {
+      "type": "string"
+    },
+    "core_offer_or_topic": {
+      "type": "string"
+    },
+    "deliverable_format": {
+      "type": "string",
+      "enum": [
+        "single_post",
+        "carousel",
+        "reel_script",
+        "thread",
+        "long_form_article",
+        "ad_copy_deck",
+        "email_sequence",
+        "content_calendar",
+        "strategy_dossier",
+        "presentation_deck",
+        "roadmap",
+        "post"
+      ]
+    },
+    "funnel_stage": {
+      "type": "string",
+      "enum": [
+        "TOFU",
+        "MOFU",
+        "BOFU"
+      ],
+      "default": "TOFU"
+    },
+    "desired_voice_mode": {
+      "type": "string"
+    },
+    "specific_constraints": {
+      "type": "object",
+      "properties": {
+        "max_characters": {
+          "type": "integer"
+        },
+        "max_slides": {
+          "type": "integer"
+        },
+        "video_duration_seconds": {
+          "type": "integer"
+        },
+        "include_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
