@@ -101,8 +101,47 @@ flowchart LR
 
 ## Quick Start (60 Seconds)
 
-### 1. Open in Any Supported AI Agent
-Clone or open `apex-marketing-os/` in **Antigravity, Claude Code, Cursor, Codex, or Windsurf**. Root entry files (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`) automatically wire the agent into [ROUTING.md](ROUTING.md).
+### 1. Pull & Install for Your Agent
+
+Choose **Workspace Mode** (full CMO workstation) or **Global Skill Mode** (use inside any existing project):
+
+#### Option A — Dedicated Workspace (Recommended)
+Clone the repository, install Python dependencies, and open `apex-marketing-os/` in **Antigravity, Claude Code, Cursor, Codex, or Windsurf**. Root entry files ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`SKILL.md`](SKILL.md)) auto-wire the agent into [`ROUTING.md`](ROUTING.md):
+
+```bash
+git clone https://github.com/ayaankhan18/apex-marketing-os.git
+cd apex-marketing-os
+pip install -r requirements.txt
+```
+
+#### Option B — Pull Into Global / Project Agent Skills
+Make `apex-marketing-os` available across all your projects via the Skills CLI or by cloning into your agent's global skills folder:
+
+```bash
+# Cross-agent Skills CLI (Antigravity, Claude Code, Cursor, Codex, Windsurf, etc.)
+npx skills add ayaankhan18/apex-marketing-os
+```
+
+Or clone directly into a specific agent's global skills directory (macOS / Linux — on Windows PowerShell, replace `~` with `$HOME`):
+
+```bash
+# Antigravity
+git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.gemini/antigravity/skills/apex-marketing-os
+
+# Claude Code
+git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.claude/skills/apex-marketing-os
+
+# OpenAI Codex
+git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.codex/skills/apex-marketing-os
+
+# Cursor
+git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.cursor/skills/apex-marketing-os
+```
+
+Then install Python dependencies from inside that cloned folder:
+```bash
+pip install -r requirements.txt
+```
 
 ### 2. Verify System Health & Run Full 9-Domain CI
 ```bash

@@ -17,6 +17,8 @@ This root entry point allows any agent or single-folder skill loader (Antigravit
 
 ## Mandatory Bootstrap Sequence
 
+> **Path Resolution (Workspace vs. Global Skill Mode):** If `apex-marketing-os` was pulled into a global or external skills folder (e.g., `~/.gemini/antigravity/skills/apex-marketing-os`, `~/.claude/skills/apex-marketing-os`, `~/.codex/skills/apex-marketing-os`, or `.agents/skills/apex-marketing-os`) rather than opened as the active workspace, treat the directory containing this `SKILL.md` as `<APEX_ROOT>` and resolve `.agents/rules/AGENTS.md`, `ROUTING.md`, `brands/`, `skills/`, and `python <APEX_ROOT>/scripts/...` relative to `<APEX_ROOT>` (while keeping `~/Downloads/Apex User/` as the external client plane).
+
 1. **Load Canonical Operating Rules:** Read [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) (Two-Tier Skill Boundary, Brand-First Gate, Dual-Plane Persistence, Evidence Hierarchy, MCP Priority Ladder, and Pre-Save Simulation Gate).
 2. **Verify Brand Readiness:** Run `python scripts/manage_brand.py --status`. If `active_brand` is `null` or `brand.md` is unpopulated, route to brand onboarding first before generating any marketing asset.
 3. **Dispatch via Master Switchboard:** Open [ROUTING.md](ROUTING.md) and load **only** the single domain or engine skill required for the current request:
