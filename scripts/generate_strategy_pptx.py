@@ -26,6 +26,8 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Corporate Color Palettes
 PALETTES = {
     "default": {
@@ -788,7 +790,7 @@ def hex_to_rgb_color(hex_str):
     return None
 
 
-def resolve_brand_pptx_palette(palette_name="default", brand_slug=None, base_dir="."):
+def resolve_brand_pptx_palette(palette_name="default", brand_slug=None, base_dir=REPO_ROOT):
     import json
     palette = PALETTES.get(palette_name, PALETTES["default"]).copy()
     if not brand_slug:
@@ -854,7 +856,7 @@ def resolve_brand_pptx_palette(palette_name="default", brand_slug=None, base_dir
     return palette
 
 
-def build_presentation(slides_data, output_path, palette_name="default", template_pptx=None, brand_slug=None, base_dir="."):
+def build_presentation(slides_data, output_path, palette_name="default", template_pptx=None, brand_slug=None, base_dir=REPO_ROOT):
     palette = resolve_brand_pptx_palette(palette_name, brand_slug=brand_slug, base_dir=base_dir)
 
     prs = Presentation()

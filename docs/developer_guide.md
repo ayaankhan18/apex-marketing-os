@@ -55,7 +55,7 @@ Every PR or feature commit must preserve these core invariants (enforced automat
    - **Tier A (`skills/`):** User-facing marketing domain skills (`apex-brand`, `apex-research`, `apex-strategy`, `apex-social`, `apex-email`, `apex-ads`, `apex-blog`, `apex-prompts`, `apex-simulation`). Never copy Tier A skills into `.agents/skills/`.
    - **Tier B (`.agents/skills/`):** Internal agent engine skills (`apex-interact`, `apex-self-heal`). Never copy Tier B skills into root `skills/`.
 2. **Zero-Duplication Cross-Agent Entry Points:**
-   - Root [SKILL.md](../SKILL.md), [AGENTS.md](../AGENTS.md), and [CLAUDE.md](../CLAUDE.md) are thin pointers only. All canonical rules live in [.agents/rules/AGENTS.md](../.agents/rules/AGENTS.md) and all intent routing lives in [ROUTING.md](../ROUTING.md). Never duplicate rules or copy skills into `.claude/`, `.cursor/`, or `.codex/`.
+   - Root [SKILL.md](../SKILL.md), [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [GEMINI.md](../GEMINI.md), [.cursor/rules/apex-marketing-os.mdc](../.cursor/rules/apex-marketing-os.mdc), [.github/copilot-instructions.md](../.github/copilot-instructions.md), and [rules/AGENTS.md](../rules/AGENTS.md) are thin pointers/adapters only. All canonical rules live in [.agents/rules/AGENTS.md](../.agents/rules/AGENTS.md) and all intent routing lives in [ROUTING.md](../ROUTING.md). Never duplicate rules or copy Tier B skills into `skills/` (use `install.sh` / `install.ps1` to distribute only the 9 Tier A skills externally).
 3. **100% Brand-Agnostic Engine:**
    - Zero hardcoded client names, domains, or unverified claims inside `skills/`, `scripts/`, `docs/`, or `evals/`.
    - Clean repository state always keeps `brands/.active_brand.json` set to `{"active_brand": null}` with zero client brand folders inside `brands/`.
@@ -115,7 +115,7 @@ python -B scripts/cleanup_workspace.py --git-ready --dry-run
 
 1. **Keep Versions Unified:**
    - For the initial public release, keep all files aligned at **`v1.0.0`**.
-   - For future releases (`v1.0.1`, `v1.1.0`, `v2.0.0`), preview and sync SemVer across `plugin.json`, `SKILL.md`, and `README.md` with:
+   - For future releases (`v1.0.1`, `v1.1.0`, `v2.0.0`), preview and sync SemVer across `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `SKILL.md`, and `README.md` with:
      ```bash
      python -B scripts/dev_mode.py bump <X.Y.Z> --dry-run
      python -B scripts/dev_mode.py bump <X.Y.Z>

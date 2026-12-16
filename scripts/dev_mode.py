@@ -41,6 +41,8 @@ def _slugify(value: str) -> str:
 def _read_versions(base_dir: str = BASE_DIR) -> dict:
     versions = {
         "plugin.json": None,
+        ".claude-plugin/plugin.json": None,
+        ".claude-plugin/marketplace.json": None,
         "SKILL.md": None,
         "README.md (badge)": None,
         "README.md (tree)": None,
@@ -50,6 +52,26 @@ def _read_versions(base_dir: str = BASE_DIR) -> dict:
     if os.path.exists(pj):
         try:
             versions["plugin.json"] = json.load(open(pj, encoding="utf-8")).get("version")
+        except Exception:
+            pass
+
+    cpj = os.path.join(base_dir, ".claude-plugin", "plugin.json")
+    if os.path.exists(cpj):
+        try:
+            versions[".claude-plugin/plugin.json"] = json.load(open(cpj, encoding="utf-8")).get("version")
+        except Exception:
+            pass
+
+    cmj = os.path.join(base_dir, ".claude-plugin", "marketplace.json")
+    if os.path.exists(cmj):
+        try:
+            mdata = json.load(open(cmj, encoding="utf-8"))
+            meta_v = (mdata.get("metadata") or {}).get("version")
+            plug_vs = [p.get("version") for p in mdata.get("plugins", []) if isinstance(p, dict)]
+            if meta_v and plug_vs and all(pv == meta_v for pv in plug_vs):
+                versions[".claude-plugin/marketplace.json"] = meta_v
+            elif meta_v or plug_vs:
+                versions[".claude-plugin/marketplace.json"] = f"drift({meta_v}/{plug_vs})"
         except Exception:
             pass
 
@@ -78,7 +100,6 @@ def _check_gitignore(base_dir: str = BASE_DIR) -> dict:
     lines = [l.strip() for l in txt.splitlines()]
     return {
         ".dev/": any(l in (".dev/", ".dev", ".dev/*") for l in lines),
-        ".readme-session.json": ".readme-session.json" in lines,
         "__pycache__/": "__pycache__/" in lines,
     }
 
@@ -250,7 +271,7 @@ def cmd_init(args) -> int:
     if created_feature:
         print(f"• Feature Plan   : {created_feature}")
         print(f"• Feature Sandbox: .dev/sandbox/{_slugify(args.feature)}/")
-    print(f"• Gitignore Guard: .dev/={'OK' if gi['.dev/'] else 'MISSING!'} | .readme-session.json={'OK' if gi['.readme-session.json'] else 'MISSING!'}")
+    print(f"• Gitignore Guard: .dev/={'OK' if gi['.dev/'] else 'MISSING!'} | __pycache__/={'OK' if gi['__pycache__/'] else 'MISSING!'}")
     session_connected = os.path.exists(os.path.join(BASE_DIR, ".readme-session.json"))
     if session_connected:
         print("• Readme Studio  : Connected (.readme-session.json active — seamless live sync ready)")
@@ -285,7 +306,7 @@ def cmd_status(_args) -> int:
     print(f"  -> Alignment Status   : {'PASS (Unified)' if aligned else 'DRIFT DETECTED — run dev_mode.py bump <X.Y.Z>'}")
     print("")
     print(f"Active Brand Binding    : {active_brand if active_brand else 'null (Clean Git-Ready)'}")
-    print(f"Gitignore Guards        : .dev/={'OK' if gi['.dev/'] else 'MISSING'} | .readme-session.json={'OK' if gi['.readme-session.json'] else 'MISSING'} | __pycache__/={'OK' if gi['__pycache__/'] else 'MISSING'}")
+    print(f"Gitignore Guards        : .dev/={'OK' if gi['.dev/'] else 'MISSING'} | __pycache__/={'OK' if gi['__pycache__/'] else 'MISSING'}")
     if os.path.exists(os.path.join(BASE_DIR, ".readme-session.json")):
         print("Readme Studio Live Sync : Connected (.readme-session.json active)")
     else:
@@ -318,7 +339,7 @@ def cmd_bump(args) -> int:
     print(f"  APEX MARKETING OS — VERSION BUMP {'[DRY RUN]' if args.dry_run else ''} -> v{new_ver}")
     print("=" * 68)
 
-    # 1. plugin.json
+    # 1. plugin.json + .claude-plugin/ manifests
     pj_path = os.path.join(BASE_DIR, "plugin.json")
     pj_data = json.load(open(pj_path, encoding="utf-8"))
     pj_old = pj_data.get("version")
@@ -328,6 +349,32 @@ def cmd_bump(args) -> int:
         with open(pj_path, "w", encoding="utf-8") as f:
             json.dump(pj_data, f, indent=2)
             f.write("\n")
+
+    cpj_path = os.path.join(BASE_DIR, ".claude-plugin", "plugin.json")
+    if os.path.exists(cpj_path):
+        cpj_data = json.load(open(cpj_path, encoding="utf-8"))
+        cpj_old = cpj_data.get("version")
+        cpj_data["version"] = new_ver
+        print(f"• .claude-plugin/plugin.json : {cpj_old} -> {new_ver}")
+        if not args.dry_run:
+            with open(cpj_path, "w", encoding="utf-8") as f:
+                json.dump(cpj_data, f, indent=2)
+                f.write("\n")
+
+    cmj_path = os.path.join(BASE_DIR, ".claude-plugin", "marketplace.json")
+    if os.path.exists(cmj_path):
+        cmj_data = json.load(open(cmj_path, encoding="utf-8"))
+        cmj_old = (cmj_data.get("metadata") or {}).get("version")
+        if isinstance(cmj_data.get("metadata"), dict):
+            cmj_data["metadata"]["version"] = new_ver
+        for plug in cmj_data.get("plugins", []):
+            if isinstance(plug, dict):
+                plug["version"] = new_ver
+        print(f"• .claude-plugin/marketplace.json : {cmj_old} -> {new_ver}")
+        if not args.dry_run:
+            with open(cmj_path, "w", encoding="utf-8") as f:
+                json.dump(cmj_data, f, indent=2)
+                f.write("\n")
 
     # 2. SKILL.md
     sk_path = os.path.join(BASE_DIR, "SKILL.md")
@@ -374,7 +421,7 @@ def cmd_release_check(_args) -> int:
         print(f"[PASS] 1/4 Version Alignment : Unified at v{next(iter(unique_v))}")
     else:
         print(f"[FAIL] 1/4 Version Alignment : Mismatch detected -> {versions}")
-        failures.append("Version drift across plugin.json / SKILL.md / README.md")
+        failures.append("Version drift across plugin.json / .claude-plugin / SKILL.md / README.md")
 
     # 2. Gitignore + clean brand check
     gi = _check_gitignore()

@@ -29,6 +29,7 @@
 
 ## 2. Brand-First Setup Gate, Live Cross-Channel Harvest & On-Demand Updates
 1. **Hard Brand-First Gate (`No Brand = Setup First`):** Check `brands/.active_brand.json` (`python scripts/manage_brand.py --status`). If `active_brand` is `null` or `brands/<active_brand>/brand.md` is missing/unpopulated, **never** write generic copy or assume brand facts. Immediately route to `skills/apex-brand` to create `brand.md`, `claims_ledger.json`, `strategy.md`, and `channels/` first.
+   - **Standalone `apex-prompts` Exemption:** Non-marketing prompt engineering requests (software engineering, scientific research, education, general AI, or non-branded image/video/audio prompts) do **not** require a client brand container and bypass the marketing Brand-First Gate.
 2. **Stored Context Silent Binding:** If an active brand with a populated `brand.md` already exists, bind to it silently without re-interrogating the user about core brand identity.
 3. **Bidirectional Cross-Channel Discovery (`Website <-> Social <-> Docs`):** During brand setup (`workflows/extract-from-source.md`) or refresh (`workflows/update-brand.md`):
    - **Website URL provided:** Launch the live `browser` subagent (`invoke_subagent(TypeName="browser", Model="flash")`) to extract site DNA, then automatically follow header/footer links to the brand's social profiles (Instagram, LinkedIn, X, YouTube) and `/blog`.

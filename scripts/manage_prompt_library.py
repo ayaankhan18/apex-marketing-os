@@ -27,7 +27,8 @@ import re
 import hashlib
 import argparse
 
-VAULT_ROOT = os.path.join(".agents", "prompt-library")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VAULT_ROOT = os.path.join(REPO_ROOT, ".agents", "prompt-library")
 VAULT_DIR = os.path.join(VAULT_ROOT, "vault")
 INBOX_DIR = os.path.join(VAULT_ROOT, "inbox")
 INDEX_FILE = os.path.join(VAULT_ROOT, "INDEX.md")
@@ -264,7 +265,7 @@ def analyze_raw_prompt(content: str, filename: str):
         "filename": filename
     }
 
-def lock_prompt_to_vault(analysis: dict, output_slug: str = None, base_dir: str = "."):
+def lock_prompt_to_vault(analysis: dict, output_slug: str = None, base_dir: str = REPO_ROOT):
     """Locks the prompt into .agents/prompt-library/vault/<category>/<slug>.md with strict immutability."""
     vault_category_dir = os.path.join(base_dir, VAULT_DIR, analysis["category"])
     os.makedirs(vault_category_dir, exist_ok=True)
@@ -384,7 +385,7 @@ def lock_prompt_to_vault(analysis: dict, output_slug: str = None, base_dir: str 
 
     return target_path
 
-def rebuild_index(base_dir: str = "."):
+def rebuild_index(base_dir: str = REPO_ROOT):
     """Scans all vault prompts and builds a clean, lean INDEX.md table."""
     vault_path = os.path.join(base_dir, VAULT_DIR)
     prompts = []
@@ -446,7 +447,7 @@ def rebuild_index(base_dir: str = "."):
 
     return len(prompts)
 
-def audit_library(base_dir: str = "."):
+def audit_library(base_dir: str = REPO_ROOT):
     """Audits the prompt library health and checks for pending inbox items."""
     print("============================================================")
     print(" APEX SOVEREIGN PROMPT LIBRARY AUDIT")

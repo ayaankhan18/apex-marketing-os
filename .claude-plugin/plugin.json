@@ -1,0 +1,43 @@
+{
+  "name": "apex-marketing-os",
+  "version": "1.0.0",
+  "description": "Cross-agent autonomous Chief Marketing Officer and multi-skill marketing engineering operating system (Antigravity, Claude Code, Cursor, Codex, Windsurf). Features 9 Tier A domain skills + 2 Tier B engine skills, zero-hallucination claims ledger, hard zero-spend ad/email safety, deterministic Fahm unit-economics reporting, and Readme Studio review compatibility.",
+  "author": {
+    "name": "Ayan Khan"
+  },
+  "homepage": "https://github.com/ayaankhan18/apex-marketing-os",
+  "repository": "https://github.com/ayaankhan18/apex-marketing-os",
+  "license": "Apache-2.0",
+  "keywords": [
+    "marketing",
+    "cmo",
+    "seo",
+    "blog",
+    "social-media",
+    "carousels",
+    "reels",
+    "threads",
+    "repurposing",
+    "paid-ads",
+    "copywriting",
+    "prompt-engineering",
+    "meta-prompting",
+    "antigravity-prompts",
+    "claims-verification",
+    "semantic-caching",
+    "multi-brand",
+    "competitor-research",
+    "review-mining",
+    "voc-extraction",
+    "market-simulation",
+    "expert-deliberation",
+    "inter-skill-dispatch",
+    "angle-bank",
+    "email-marketing",
+    "deliverability",
+    "unit-economics",
+    "fahm",
+    "readme-studio"
+  ],
+  "skills": "./skills/"
+}

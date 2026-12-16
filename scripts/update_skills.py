@@ -55,7 +55,7 @@ def update_skills(dry_run=False, branch="main"):
         print("[DRY RUN] Checking remote for skill updates (git fetch origin)...")
         subprocess.run(["git", "fetch", "origin"])
         diff_res = subprocess.run(
-            ["git", "diff", "--stat", f"HEAD..origin/{branch}", "--", "SKILL.md", "AGENTS.md", "CLAUDE.md", "ROUTING.md", "skills/", "scripts/", "docs/", "governance/", "evals/", "schemas/", "commands/", "plugin.json"],
+            ["git", "diff", "--stat", f"HEAD..origin/{branch}", "--", "SKILL.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "ROUTING.md", "install.sh", "install.ps1", "rules/", ".claude-plugin/", ".cursor/", ".github/", "skills/", "scripts/", "docs/", "governance/", "evals/", "schemas/", "commands/", "plugin.json"],
             capture_output=True, text=True
         )
         if diff_res.stdout.strip():

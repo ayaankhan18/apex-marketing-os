@@ -41,10 +41,12 @@ def validate_slug(slug):
 
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
 
 SUBDIRECTORIES = [
@@ -314,7 +316,7 @@ def main():
     parser.add_argument("--format", help="Deliverable format (carousel, long_form_article, etc.)")
     parser.add_argument("--objective", default="education", help="Primary objective")
     parser.add_argument("--topic", default="Marketing Campaign", help="Topic or core offer")
-    parser.add_argument("--root", default=".", help="Root directory of workspace")
+    parser.add_argument("--root", default=REPO_ROOT, help="Root directory of workspace")
     parser.add_argument("--force", action="store_true", help="Force overwrite existing brief and tracker (creates .bak first)")
     args = parser.parse_args()
 

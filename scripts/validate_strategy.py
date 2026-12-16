@@ -22,6 +22,8 @@ if hasattr(sys.stdout, "reconfigure"):
 import re
 import argparse
 from datetime import datetime
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
     from validate_draft import extract_metric_claims, verify_claims_against_ledger
 except ImportError:
@@ -34,7 +36,7 @@ except ImportError:
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
 
 REQUIRED_STEPS = [
@@ -113,7 +115,7 @@ def audit_content_fidelity(content):
     return fidelity
 
 
-def load_strategy_memory_rules(brand_slug=None, base_dir="."):
+def load_strategy_memory_rules(brand_slug=None, base_dir=REPO_ROOT):
     actual_slug = brand_slug if (brand_slug and brand_slug != "default") else get_active_brand(base_dir)
     if not actual_slug:
         return []
@@ -136,7 +138,7 @@ def load_strategy_memory_rules(brand_slug=None, base_dir="."):
     return banned_phrases
 
 
-def validate_strategy_document(file_path, brand_slug=None, base_dir="."):
+def validate_strategy_document(file_path, brand_slug=None, base_dir=REPO_ROOT):
     actual_slug = brand_slug if (brand_slug and brand_slug != "default") else get_active_brand(base_dir)
     if not os.path.exists(file_path):
         print(f"Error: File '{file_path}' does not exist.", file=sys.stderr)

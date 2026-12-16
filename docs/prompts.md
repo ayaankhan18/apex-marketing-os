@@ -9,7 +9,7 @@
 - [2. Internal File Map & Responsibilities](#2-internal-file-map-responsibilities)
 - [2.5 Sovereign Master Prompt Vault (`.agents/prompt-library/`)](#25-sovereign-master-prompt-vault-agentsprompt-library)
 - [3. Operational Runtime Sequences](#3-operational-runtime-sequences)
-  - [Sequence A: User Interactive Gated Delivery Flow](#sequence-a-user-interactive-gated-delivery-flow)
+  - [Sequence A: User Interactive Direct Delivery Flow](#sequence-a-user-interactive-direct-delivery-flow)
   - [Sequence B: Autonomous Agentic Handoff Pipeline](#sequence-b-autonomous-agentic-handoff-pipeline)
 - [4. Verification & Benchmark Metrics](#4-verification-benchmark-metrics)
 - [6. Auto-Wired `apex-simulation` Red-Team Gate & Multi-Brand Asset Conditioning](#6-auto-wired-apex-simulation-red-team-gate-multi-brand-asset-conditioning)
@@ -105,7 +105,7 @@ The founder's proprietary master prompts live in `.agents/prompt-library/`, stri
 
 ## 3. Operational Runtime Sequences
 
-### Sequence A: User Interactive Gated Delivery Flow
+### Sequence A: User Interactive Direct Delivery Flow
 
 ```mermaid
 sequenceDiagram
@@ -114,18 +114,15 @@ sequenceDiagram
     participant Router as SKILL.md
     participant Workflow as workflows/build-prompt.md
     participant Tier as platforms/coding-agents/
-    participant Disk as UserOutputs/<brand>/<project>/prompts/
+    participant Disk as Output (Inline or UserOutputs/)
 
     User->>Router: "Build an Antigravity prompt for SaaS competitor audits"
     Router->>Workflow: Initiate build-prompt.md
-    Workflow->>User: Ask 1-3 Diagnostic Questions (Audience, Margins, Model)
+    Workflow->>User: Ask 1-3 Diagnostic Questions (skipped if already specified)
     User->>Workflow: Answers: "B2B SaaS, $500/mo, Antigravity"
     Workflow->>Tier: Apply Antigravity slash commands ([/goal], [/teamwork])
-    Workflow->>User: Present Strategic Architecture Preview (Role, Mechanism, Schema)
-    Note over User,Workflow: Prompt is held internally (Rule 2: Gated Delivery)
-    User->>Workflow: "Give me the prompt"
-    Workflow->>User: Deliver copy-pasteable Markdown Code Block
-    Workflow->>Disk: Save prompt deliverable to UserOutputs/<brand>/<project>/prompts/
+    Workflow->>User: Deliver brief Strategic Summary + Ready-to-Copy Prompt Block (Direct Delivery Default)
+    Workflow->>Disk: Save to UserOutputs/<brand>/<project>/prompts/ (if branded) or deliver inline (if neutral/engineering)
 ```
 
 ### Sequence B: Autonomous Agentic Handoff Pipeline
@@ -151,7 +148,7 @@ sequenceDiagram
 - **Golden Set Suite:** `evals/golden_sets/prompts_golden_set.json`
 - **Current Score:** **90.0 / 100 (Pass)**
 - **Link Integrity:** 100% verified across all 18 internal files.
-- **Rule Adherence:** Fully compliant with Rule 2 (Gated Delivery) and Rule 6 (Documentation).
+- **Rule Adherence:** Compliant with Rule 2 (Direct Delivery Default once requirements are clear), conditional Pillar 5 `<examples>`, and Rule 7 (Context-Aware Persistence for branded vs. neutral/engineering prompts).
 
 ---
 

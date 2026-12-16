@@ -28,7 +28,7 @@ Complete operator guide for **`skills/apex-email/`** — the brand-agnostic emai
 ## 3. Connected Plugins & MCP Priority Ladder
 
 Before drafting or staging emails, `apex-email` inspects [skills/apex-email/tools/mcp-requirements.md](../skills/apex-email/tools/mcp-requirements.md):
-1. **ESP / Inbox Plugins (if connected):** Klaviyo, HubSpot, ActiveCampaign, Mailchimp, Kit, Beehiiv, Resend, Brevo, Gmail plugin (`list_plugin_accounts`), Smartlead, or Instantly. If not connected, the agent can surface Marketplace plugin cards via `search_marketplace`.
+1. **ESP / Inbox Plugins (if connected):** Klaviyo, HubSpot, ActiveCampaign, Mailchimp, Kit, Beehiiv, Resend, Brevo, Gmail plugin (`list_plugin_accounts`), Smartlead, or Instantly. If not connected, the agent can surface Marketplace plugin cards via `search_marketplace`. Platform syntax playbooks in [skills/apex-email/platforms/esp-playbooks.md](../skills/apex-email/platforms/esp-playbooks.md) also cover **Listmonk** (`{{ template "content" . }}` base-template containment) and **EmailBuilder.js** (3-slot `ColumnsContainer` JSON schema).
 2. **Hard Send-Safety Rule:** Connected plugins stage **drafts** or pull past winning threads for voice reference — live sends always require explicit human approval.
 3. **Visuals & Review:** Uses `canva` / `photoshop` MCP for branded headers (with authentic product packshots) and `readme` MCP (`readme-collab`) for line-by-line Highlight-to-Comment copy review.
 

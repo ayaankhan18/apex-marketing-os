@@ -87,7 +87,7 @@ This restores your workspace to a pristine, zero-clutter state while protecting 
    - Adding a new channel template `brands/channels.template/brand-<channel>.template.md` causes `python scripts/manage_brand.py --status` to automatically track `<channel>_channel: READY vs NEEDS_FIRST_TIME_HARVEST`.
    - Every new skill automatically inherits the **Hard Brand-First Gate**, **Multi-Brand Product Catalog (`products.json` via `--add-product` & `--update-logo`)**, **Winner Promotion (`promote-winner` / `top-social-winners.md`)**, and **Universal Pre-Save `apex-simulation` (3-Second Scroll-Stopper) Gate** defined in `.agents/rules/AGENTS.md`.
 3. **Cross-Agent Root Entry Pointers (Zero-Duplication Standard):**
-   - Root [`SKILL.md`](../SKILL.md), [`AGENTS.md`](../AGENTS.md), and [`CLAUDE.md`](../CLAUDE.md) are thin entry pointers only — never copy skills or duplicate rules into `.claude/`, `.cursor/`, or `.codex/` folders. Always edit canonical rules in [`.agents/rules/AGENTS.md`](../.agents/rules/AGENTS.md) and routing in [`ROUTING.md`](../ROUTING.md).
+   - Root [`SKILL.md`](../SKILL.md), [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md), [`GEMINI.md`](../GEMINI.md), [`.cursor/rules/apex-marketing-os.mdc`](../.cursor/rules/apex-marketing-os.mdc), [`.github/copilot-instructions.md`](../.github/copilot-instructions.md), and [`rules/AGENTS.md`](../rules/AGENTS.md) are thin entry pointers/adapters only — never duplicate canonical rules from [`.agents/rules/AGENTS.md`](../.agents/rules/AGENTS.md) or routing from [`ROUTING.md`](../ROUTING.md). Use `install.sh` / `install.ps1` when deploying Tier A skills into external agent folders.
 
 ---
 
@@ -102,7 +102,7 @@ python -B scripts/dev_mode.py init --feature apex-funnels
 # 2. Check active dev files, version alignment & .gitignore guards
 python -B scripts/dev_mode.py status
 
-# 3. Bump SemVer consistently across plugin.json, SKILL.md & README.md
+# 3. Bump SemVer consistently across plugin.json, .claude-plugin/*, SKILL.md & README.md
 python -B scripts/dev_mode.py bump 1.1.0 --dry-run
 python -B scripts/dev_mode.py bump 1.1.0
 

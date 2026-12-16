@@ -17,6 +17,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 import json
 import argparse
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from validate_draft import validate, check_banned_words
 
 try:
@@ -30,7 +32,10 @@ except ImportError:
 def resolve_golden_set_path(path):
     if os.path.exists(path):
         return path
-    candidate = os.path.join("evals", "golden_sets", path)
+    repo_rel = os.path.join(REPO_ROOT, path)
+    if os.path.exists(repo_rel):
+        return repo_rel
+    candidate = os.path.join(REPO_ROOT, "evals", "golden_sets", path)
     if os.path.exists(candidate):
         return candidate
     return path
@@ -38,40 +43,43 @@ def resolve_golden_set_path(path):
 
 def resolve_rubric_path(rubric_path, golden_set_path=None, target_domain=None):
     if target_domain:
-        candidate = os.path.join("evals", "rubrics", f"{target_domain}_rubric.json")
+        candidate = os.path.join(REPO_ROOT, "evals", "rubrics", f"{target_domain}_rubric.json")
         if os.path.exists(candidate):
             return candidate
 
     if rubric_path.endswith("social_rubric.json") and golden_set_path:
         base_gs = os.path.basename(golden_set_path).lower()
         if "blog" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "blog_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "blog_rubric.json")
             if os.path.exists(candidate):
                 return candidate
         elif "prompt" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "prompts_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "prompts_rubric.json")
             if os.path.exists(candidate):
                 return candidate
         elif "strat" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "strategy_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "strategy_rubric.json")
             if os.path.exists(candidate):
                 return candidate
         elif "brand" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "brand_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "brand_rubric.json")
             if os.path.exists(candidate):
                 return candidate
         elif "research" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "research_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "research_rubric.json")
             if os.path.exists(candidate):
                 return candidate
         elif "simulation" in base_gs:
-            candidate = os.path.join("evals", "rubrics", "simulation_rubric.json")
+            candidate = os.path.join(REPO_ROOT, "evals", "rubrics", "simulation_rubric.json")
             if os.path.exists(candidate):
                 return candidate
 
     if os.path.exists(rubric_path):
         return rubric_path
-    candidate = os.path.join("evals", "rubrics", rubric_path)
+    repo_rel = os.path.join(REPO_ROOT, rubric_path)
+    if os.path.exists(repo_rel):
+        return repo_rel
+    candidate = os.path.join(REPO_ROOT, "evals", "rubrics", rubric_path)
     if os.path.exists(candidate):
         return candidate
     return rubric_path
@@ -98,10 +106,10 @@ def load_rubric_weights(rubric_path):
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
 
-def resolve_claims_ledger(ledger_path=None, base_dir=".", is_golden_eval=False):
+def resolve_claims_ledger(ledger_path=None, base_dir=REPO_ROOT, is_golden_eval=False):
     """Dynamically resolves claims ledger from golden fixtures or active brand."""
     if ledger_path and os.path.exists(ledger_path):
         return ledger_path
@@ -619,8 +627,8 @@ def main():
     elif args.target_dir:
         success = evaluate_target_path(args.target_dir, ledger_path=ledger)
     elif args.all:
-        golden_dir = os.path.join("evals", "golden_sets")
-        rubric_dir = os.path.join("evals", "rubrics")
+        golden_dir = os.path.join(REPO_ROOT, "evals", "golden_sets")
+        rubric_dir = os.path.join(REPO_ROOT, "evals", "rubrics")
         all_ok = True
         suites_run = 0
         for fname in sorted(os.listdir(golden_dir)):

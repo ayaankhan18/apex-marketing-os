@@ -28,6 +28,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 import re
 import json
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import base64
 import shutil
 import tempfile
@@ -146,7 +148,7 @@ def preprocess_image_to_data_uri(img_path, max_dim=900):
         return ""
 
 
-def load_brand_tokens(brand_slug=None, palette_name="default", base_dir="."):
+def load_brand_tokens(brand_slug=None, palette_name="default", base_dir=REPO_ROOT):
     """
     Loads visual design tokens, auto-trimmed brand logo, and footer tagline from the active brand container.
     """
@@ -212,7 +214,7 @@ def load_brand_tokens(brand_slug=None, palette_name="default", base_dir="."):
     return tokens
 
 
-def resolve_slide_image_data_uri(img_ref, brand_slug=None, base_dir="."):
+def resolve_slide_image_data_uri(img_ref, brand_slug=None, base_dir=REPO_ROOT):
     """
     Strictly resolves and Pillow-preprocesses a product packshot within the active brand's isolated folders.
     """
@@ -483,7 +485,7 @@ def format_bento_card_content(bullet_text):
     return f'<div class="bento-step-body"><div class="bento-step-text">{format_inline_richtext(cleaned)}</div></div>'
 
 
-def build_carousel_html(slides, palette, brand_name="Brand", brand_slug=None, base_dir="."):
+def build_carousel_html(slides, palette, brand_name="Brand", brand_slug=None, base_dir=REPO_ROOT):
     """
     Builds a true 1080x1350 native-resolution HTML/CSS Carousel Studio with 5 Figma-style slide layouts.
     """
@@ -1732,7 +1734,7 @@ def export_pdf_and_pngs_via_python(html_path, pdf_path=None, slides_dir=None):
     return (target_pdf if os.path.isfile(target_pdf) else None), png_files
 
 
-def compile_carousel(input_path, output_path=None, brand=None, palette="default", base_dir=".", export_media=True):
+def compile_carousel(input_path, output_path=None, brand=None, palette="default", base_dir=REPO_ROOT, export_media=True):
     """Compiles carousel markdown/json into standalone HTML, LinkedIn PDF, and 1080x1350 PNG slides."""
     slides = parse_carousel_content(input_path)
     if not slides:
@@ -1783,7 +1785,7 @@ def main():
     parser.add_argument("--brand", default=None, help="Brand slug for color palette and tokens (auto-detects active brand if omitted)")
     parser.add_argument("--palette", default="default", choices=["default", "editorial", "tech", "wellness", "vibrant"], help="Visual archetype palette")
     parser.add_argument("--no-media", action="store_true", help="Compile HTML only without running headless Chrome PDF/PNG export")
-    parser.add_argument("--root", default=".", help="Root workspace directory")
+    parser.add_argument("--root", default=REPO_ROOT, help="Root workspace directory")
     args = parser.parse_args()
 
     compile_carousel(args.input, output_path=args.output, brand=args.brand, palette=args.palette, base_dir=args.root, export_media=not args.no_media)

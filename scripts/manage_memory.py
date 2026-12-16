@@ -19,10 +19,12 @@ import json
 import argparse
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return "default"
 
 EVIDENCE_HIERARCHY = {
@@ -48,7 +50,7 @@ def load_feedback_log(brand_dir):
                         continue
     return entries, log_path
 
-def log_feedback_rule(brand_id, rule_text, category, evidence_level, action, source_type, base_dir="."):
+def log_feedback_rule(brand_id, rule_text, category, evidence_level, action, source_type, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_id)
     if not os.path.exists(brand_dir):
         print(f"Error: Brand directory {brand_dir} does not exist.", file=sys.stderr)
@@ -99,7 +101,7 @@ def log_feedback_rule(brand_id, rule_text, category, evidence_level, action, sou
     print(f"  Rule:     {rule_text}")
     return True
 
-def archive_feedback_rule(brand_id, entry_id, reason="superseded", superseded_by=None, base_dir="."):
+def archive_feedback_rule(brand_id, entry_id, reason="superseded", superseded_by=None, base_dir=REPO_ROOT):
     """Moves an obsolete or contradictory rule from feedback_log.jsonl to archived_rules.jsonl."""
     brand_dir = os.path.join(base_dir, "brands", brand_id)
     entries, log_path = load_feedback_log(brand_dir)
@@ -135,7 +137,7 @@ def archive_feedback_rule(brand_id, entry_id, reason="superseded", superseded_by
     print(f"Successfully archived rule [{entry_id}] to archived_rules.jsonl (Active memory remains clean).")
     return True
 
-def delete_feedback_rule(brand_id, entry_id, base_dir="."):
+def delete_feedback_rule(brand_id, entry_id, base_dir=REPO_ROOT):
     """Permanently purges a rule from feedback_log.jsonl."""
     brand_dir = os.path.join(base_dir, "brands", brand_id)
     entries, log_path = load_feedback_log(brand_dir)
@@ -159,7 +161,7 @@ def delete_feedback_rule(brand_id, entry_id, base_dir="."):
     print(f"Successfully permanently deleted rule [{entry_id}] from active memory.")
     return True
 
-def update_feedback_rule(brand_id, entry_id, new_rule=None, new_action=None, base_dir="."):
+def update_feedback_rule(brand_id, entry_id, new_rule=None, new_action=None, base_dir=REPO_ROOT):
     """Updates an existing rule in-place in feedback_log.jsonl."""
     brand_dir = os.path.join(base_dir, "brands", brand_id)
     entries, log_path = load_feedback_log(brand_dir)
@@ -186,7 +188,7 @@ def update_feedback_rule(brand_id, entry_id, new_rule=None, new_action=None, bas
     print(f"Successfully updated rule [{entry_id}] in-place in {brand_id}'s active memory.")
     return True
 
-def promote_winner_to_reference(brand_id, channel, title, hook, notes="", draft_file=None, base_dir="."):
+def promote_winner_to_reference(brand_id, channel, title, hook, notes="", draft_file=None, base_dir=REPO_ROOT):
     """
     Promotes a high-performing post, carousel, blog, or strategy into the brand's isolated
     reference library (~/Downloads/Apex User/reference/<brand_id>/<channel>/top-*-winners.md)
@@ -267,7 +269,7 @@ def promote_winner_to_reference(brand_id, channel, title, hook, notes="", draft_
     return True
 
 
-def list_feedback_rules(brand_id, base_dir="."):
+def list_feedback_rules(brand_id, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_id)
     entries, log_path = load_feedback_log(brand_dir)
     print("=" * 60)
@@ -281,7 +283,7 @@ def list_feedback_rules(brand_id, base_dir="."):
 def main():
     parser = argparse.ArgumentParser(description="Manage memory entries for Apex Marketing OS.")
     parser.add_argument("--brand", default=None, help="Brand ID (defaults to active brand)")
-    parser.add_argument("--root", default=".")
+    parser.add_argument("--root", default=REPO_ROOT)
     parser.add_argument("--list", "--feedback", dest="show_list", action="store_true", help="List feedback rules")
 
     subparsers = parser.add_subparsers(dest="cmd")
@@ -293,30 +295,30 @@ def main():
     log_p.add_argument("--evidence", type=int, choices=[1, 2, 3, 4, 5, 6], default=3)
     log_p.add_argument("--action", choices=["BANNED_PHRASE", "MANDATORY_INCLUDE", "STYLE_SHIFT", "FORMAT_PREFERENCE"], default="BANNED_PHRASE")
     log_p.add_argument("--source", default="direct_founder_critique")
-    log_p.add_argument("--root", default=".")
+    log_p.add_argument("--root", default=REPO_ROOT)
 
     archive_p = subparsers.add_parser("archive", help="Archive a superseded or dead rule")
     archive_p.add_argument("--id", required=True, help="Entry ID (e.g. MEM-0001)")
     archive_p.add_argument("--reason", default="superseded", help="Reason for archiving")
     archive_p.add_argument("--superseded-by", help="ID of replacement rule")
     archive_p.add_argument("--brand", default=None, help="Brand ID")
-    archive_p.add_argument("--root", default=".")
+    archive_p.add_argument("--root", default=REPO_ROOT)
 
     del_p = subparsers.add_parser("delete", help="Permanently delete a rule")
     del_p.add_argument("--id", required=True, help="Entry ID (e.g. MEM-0001)")
     del_p.add_argument("--brand", default=None, help="Brand ID")
-    del_p.add_argument("--root", default=".")
+    del_p.add_argument("--root", default=REPO_ROOT)
 
     up_p = subparsers.add_parser("update", help="Update a rule in-place")
     up_p.add_argument("--id", required=True, help="Entry ID (e.g. MEM-0001)")
     up_p.add_argument("--rule", help="New rule text")
     up_p.add_argument("--action", choices=["BANNED_PHRASE", "MANDATORY_INCLUDE", "STYLE_SHIFT", "FORMAT_PREFERENCE"])
     up_p.add_argument("--brand", default=None, help="Brand ID")
-    up_p.add_argument("--root", default=".")
+    up_p.add_argument("--root", default=REPO_ROOT)
 
     list_p = subparsers.add_parser("list", help="List feedback rules")
     list_p.add_argument("--brand", default=None, help="Brand ID (defaults to active brand)")
-    list_p.add_argument("--root", default=".")
+    list_p.add_argument("--root", default=REPO_ROOT)
 
     win_p = subparsers.add_parser("promote-winner", help="Promote a winning post/blog/strategy into the brand's isolated reference winners file")
     win_p.add_argument("--brand", default=None, help="Brand ID (defaults to active brand; strictly validated against brands/<slug>/)")
@@ -325,7 +327,7 @@ def main():
     win_p.add_argument("--hook", required=True, help="Winning opening hook or core angle")
     win_p.add_argument("--notes", default="", help="Performance metrics or why this piece won")
     win_p.add_argument("--file", default=None, help="Optional path to the draft markdown file to capture structure excerpt")
-    win_p.add_argument("--root", default=".")
+    win_p.add_argument("--root", default=REPO_ROOT)
 
     args = parser.parse_args()
 

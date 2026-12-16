@@ -12,11 +12,12 @@ flowchart TD
     Q1 -- Human --> Probing["Stage 1: Interactive Probing<br>(Ask 1-3 Diagnostic Questions)"]
     Q1 -- Agent --> AutoParse["Stage 1B: Automatic Context Ingestion<br>(Extract brand, goal, tools)"]
     
-    Probing & AutoParse --> Architect["Stage 2: 6-Pillar Architectural Assembly<br>(Role, Mission, Context, Rules, Examples, Output)"]
+    Probing & AutoParse --> Architect["Stage 2: 6-Pillar Architectural Assembly<br>(Role, Mission, Rules, Guardrails, Conditional Examples, Output)"]
     Architect --> ModelTune["Stage 3: Platform Tuning (3 Tiers)<br>(Chatbots, Agentic, Coding Agents)"]
-    ModelTune --> StrategicPreview["Stage 4: Strategic Architecture Preview<br>(Role, Constraints & Schema presented)"]
-    StrategicPreview --> Gate{"User asks: 'Give me the prompt'?"}
-    Gate -- Yes --> Deliver["Render Copy-Pasteable Markdown Block<br>Save to ~/Downloads/Apex User/outputs/<brand>/<project>/prompts/"]
+    ModelTune --> Deliver["Stage 4: Direct Delivery<br>(Brief Strategic Summary + Copy-Pasteable Prompt Block)"]
+    Deliver --> SaveBranch{"Branded Marketing Task?"}
+    SaveBranch -- Yes --> SaveBrand["Save to ~/Downloads/Apex User/outputs/<brand>/<project>/prompts/"]
+    SaveBranch -- No --> DeliverInline["Deliver Inline (or Active Workspace if Requested)"]
 ```
 
 ---
@@ -39,18 +40,25 @@ When invoked by an autonomous taskforce or workflow:
 - **Fail-Safe Fallback for Domain Skills:** If a domain skill (`apex-social`, `apex-blog`) encounters an unhandled tool or edge-case scenario, `build-prompt.md` synthesizes an emergency prompt so execution never stalls.
 
 ### Path C: Turn-1 Fast-Path Bypass (Zero-Interrogation Protocol)
-If the user's initial prompt is already fully specified and provides:
-1. **Target Audience / ICP** (who the prompt serves),
-2. **Offer / Core Transformation** (the specific problem solved or value delivered),
-3. **Target Platform** (e.g. Antigravity, ChatGPT, Claude, Cursor, n8n),
-4. **Deliverable / Output Schema** (the expected artifact structure and tone),
-**DO NOT ask redundant diagnostic questions.** Immediately bypass Stage 1 interactive probing and jump directly into Stage 2 (6-Pillar Architectural Assembly) and Stage 4 (Strategic Architecture Preview).
+If the user's initial prompt (or prior `/grill-me` / `/plan` alignment) already specifies:
+- **In Neutral / Engineering & General Mode:**
+  1. **Domain / System Role** (e.g., backend engineer, scientific reviewer, educator, automation agent),
+  2. **Core Transformation & Constraints** (input, task, invariants/boundaries),
+  3. **Target Platform** (e.g., Antigravity, Claude Code, Cursor, ChatGPT, n8n, Universal),
+  4. **Output Schema / Format** (Markdown, diff, JSON schema, rubric).
+- **In Marketing / Branded Mode:**
+  1. **Target Audience / ICP**,
+  2. **Offer / Core Transformation**,
+  3. **Target Platform**,
+  4. **Deliverable / Output Schema**.
+
+**DO NOT ask redundant diagnostic questions.** Immediately bypass Stage 1 interactive probing and jump directly into Stage 2 (Architectural Assembly) and Stage 4 (Direct Delivery).
 
 ---
 
 ## Stage 2: The 6-Pillar Architectural Assembly
 
-Every production prompt engineered by this system must assemble these 6 pillars:
+Every production prompt engineered by this system assembles these pillars (with Pillar 5 applied conditionally by task type):
 
 | Pillar | XML Tag / Section | What It Contains |
 |---|---|---|
@@ -58,7 +66,7 @@ Every production prompt engineered by this system must assemble these 6 pillars:
 | **2. Mission & Objective** | `<mission>` | Unambiguous single-sentence goal and expected analytical or creative outcome. |
 | **3. Operational Rules** | `<rules>` | Step-by-step procedural sequence, Chain-of-Thought (CoT) `<scratchpad>` reasoning tags, and decision branches. |
 | **4. Negative Guardrails** | `<guardrails>` | Absolute anti-patterns, banned buzzwords, character ceilings, and hallucination prevention rules (from `guardrails/` and `domains/<domain>.md`). |
-| **5. Few-Shot Exemplars** | `<examples>` | 2–3 golden input/output demonstration pairs showing exact expected depth and formatting (from `domains/<domain>.md` or `workflows/examples.md`). |
+| **5. Few-Shot Exemplars** *(Conditional)* | `<examples>` | **Required** for extraction, structured formatting, classification, and style-matching (`workflows/examples.md`). **Optional / omit** for open-ended architectural brainstorming or deep reasoning where rigid examples anchor creativity too narrowly. |
 | **6. Output Schema** | `<output_format>` | Strict structural contract: Markdown layout, XML semantic blocks, or JSON schema (from `workflows/structured-json.md` or `domains/<domain>.md`). |
 
 ---
@@ -72,13 +80,14 @@ Check the target tier and specific platform playbook under `platforms/`:
 
 ---
 
-## Stage 4: Strategic Preview & Gated Delivery Protocol
+## Stage 4: Direct Delivery & Context-Aware Persistence
 
-1. **In Chat:** Present the strategic summary:
+1. **Brief Strategic Summary (In Chat):** Lead with a concise summary:
    - Target Role & Cognitive Stance
-   - Core Mechanism (PAS, CoT, Decision Trees)
-   - Banned Words & Key Guardrails
+   - Core Mechanism (CoT, Decision Trees, Rubric, or PAS)
+   - Key Guardrails & Constraints
    - Expected Output Format
-2. **Hold the Prompt:** Do NOT dump the code block until the user approves or says *"give me the prompt"*.
-3. **When Demanded:** Deliver the prompt inside a clean, copy-pasteable Markdown block.
-4. **Persistence:** Save the prompt deliverable to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<prompt_slug>.md` (with internal test copy in `.agents/training-output/<brand_slug>/<project_slug>/prompts/`). Provide a clickable link to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/`.
+2. **Direct Prompt Delivery (Default):** Immediately include the complete prompt inside a clean, copy-pasteable Markdown code block in the same response (only hold for preview-first approval if the user explicitly asks to review an outline before drafting).
+3. **Context-Aware Persistence:**
+   - **Marketing / Branded Mode:** Save the prompt deliverable to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<prompt_slug>.md` (with internal test copy in `.agents/training-output/<brand_slug>/<project_slug>/prompts/`) and provide a clickable link.
+   - **Neutral / Engineering & General Mode:** Keep delivery clean inline in chat (or save to the path requested in the active project workspace) — never require or create a marketing `brand_slug` container.

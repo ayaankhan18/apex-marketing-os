@@ -1,0 +1,12 @@
+---
+description: Load Apex Marketing OS canonical rules and intent routing for marketing, brand, ads, social, email, SEO blog, market research, simulation, and prompt engineering tasks.
+alwaysApply: false
+---
+
+# Apex Marketing OS — Cursor Entry Pointer
+
+> **Single Source of Truth:** Do not duplicate rules here.
+
+1. Read [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) first (Brand-First Gate, Two-Tier Skill Boundary, Zero-Spend Rule, Claims Ledger, and Pre-Save Simulation).
+2. Consult [ROUTING.md](ROUTING.md) and load **only** the single matching skill from `skills/<skill>/SKILL.md` (Tier A) or `.agents/skills/<skill>/SKILL.md` (Tier B).
+3. Run `python -B scripts/manage_brand.py --status` before generating marketing deliverables (standalone non-marketing `apex-prompts` tasks skip the marketing Brand-First Gate).

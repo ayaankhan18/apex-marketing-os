@@ -39,7 +39,4 @@ outputs/
 # Local maintainer / developer workspace (created on demand via `python scripts/dev_mode.py init`)
 .dev/
 
-# Readme Studio live collaboration session pointer (contains private write_token)
-.readme-session.json
-
 

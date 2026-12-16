@@ -18,7 +18,7 @@
 > **Built & Audited with [Readme Studio](https://readme.scribenovo.com) — 100% Free:**  
 > This entire multi-skill operating system was mapped, health-scored, and refined using **[Readme Studio (`readme.scribenovo.com`)](https://readme.scribenovo.com)**. If you are building AI skills, agent playbooks, or technical docs, try **[readme.scribenovo.com](https://readme.scribenovo.com)** completely free for live visual routing graphs, token-budget diagnostics, and two-way Highlight-to-Comment agent collaboration.
 
-**Apex Marketing OS** turns **Antigravity, Claude Code, Cursor, OpenAI Codex, and Windsurf** into a disciplined, multi-brand Chief Marketing Officer. Instead of bloated mega-prompts and generic AI copy, it enforces **Progressive Disclosure**, **Physical Multi-Brand Isolation**, a **Verified Claims Ledger**, **Hard Zero-Spend Ad/Email Safety**, **Deterministic Paid-Media Math via [Fahm](https://fahm.scribenovo.com)**, and **24 Python Validators**.
+**Apex Marketing OS** turns **Antigravity, Claude Code, Cursor, OpenAI Codex, Gemini CLI, Windsurf, and GitHub Copilot** into a disciplined, multi-brand Chief Marketing Officer. Instead of bloated mega-prompts and generic AI copy, it enforces **Progressive Disclosure**, **Physical Multi-Brand Isolation**, a **Verified Claims Ledger**, **Hard Zero-Spend Ad/Email Safety**, **Deterministic Paid-Media Math via [Fahm](https://fahm.scribenovo.com)**, and **24 Python Validators**.
 
 ## Contents
 
@@ -40,9 +40,10 @@ One canonical source of truth. Zero duplicated folders across agents. Thin root 
 
 ```mermaid
 flowchart LR
-  subgraph Entry["Zero-Duplication Root Entry Pointers"]
-    AG["AGENTS.md\nAntigravity · Cursor · Codex · Windsurf"]
-    CL["CLAUDE.md\nClaude Code"]
+  subgraph Entry["Zero-Duplication Root Entry Pointers & Plugin Bridges"]
+    AG["AGENTS.md · GEMINI.md\nAntigravity · Gemini · Codex · Windsurf"]
+    CL["CLAUDE.md · .claude-plugin/\nClaude Code & Marketplace"]
+    ED[".cursor/ · .github/ · rules/\nCursor · Copilot · Global Plugin"]
     SK["SKILL.md\nSingle-Skill Loader · Readme Studio"]
   end
 
@@ -61,16 +62,21 @@ flowchart LR
     US["~/Downloads/Apex User/\nClient Dropzone & Deliverables"]
   end
 
-  AG & CL & SK --> RT & RL
+  AG & CL & ED & SK --> RT & RL
   RT --> TA & TB
   TA & TB --> PY --> US
 ```
 
-| Root Entry File | Auto-Loaded By | Canonical Target |
+| Root Entry / Adapter File | Auto-Loaded By | Canonical Target |
 |---|---|---|
 | [SKILL.md](SKILL.md) | Single-folder skill installs, Claude Desktop, [Readme Studio](https://readme.scribenovo.com) | [ROUTING.md](ROUTING.md) & [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) |
-| [AGENTS.md](AGENTS.md) | Antigravity, Cursor, OpenAI Codex, Windsurf, Copilot, OpenCode, Cline, Roo | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
+| [AGENTS.md](AGENTS.md) | Antigravity, Cursor, OpenAI Codex, Windsurf, OpenCode, Cline, Roo | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
 | [CLAUDE.md](CLAUDE.md) | Claude Code | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
+| [GEMINI.md](GEMINI.md) | Gemini CLI / Antigravity (`@AGENTS.md` import) | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
+| [.cursor/rules/apex-marketing-os.mdc](.cursor/rules/apex-marketing-os.mdc) | Cursor (on-demand rule) | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
+| [.github/copilot-instructions.md](.github/copilot-instructions.md) | GitHub Copilot | [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md) & [ROUTING.md](ROUTING.md) |
+| [rules/AGENTS.md](rules/AGENTS.md) | Antigravity Global Plugin Mode (`~/.gemini/config/plugins/`) | Scoped bridge to [.agents/rules/AGENTS.md](.agents/rules/AGENTS.md), [ROUTING.md](ROUTING.md) & Tier B |
+| [.claude-plugin/](.claude-plugin/marketplace.json) | Claude Code `/plugin marketplace add` | [skills/](skills/) (9 Tier A domain skills) |
 
 ---
 
@@ -103,10 +109,19 @@ flowchart LR
 
 ### 1. Pull & Install for Your Agent
 
-Choose **Workspace Mode** (full CMO workstation) or **Global Skill Mode** (use inside any existing project):
+Choose **Workspace Mode** (full CMO workstation) or **Global Plugin / Skill Mode** (use inside any existing project):
+
+| Platform / Mode | 1-Command Install | Scope Loaded |
+|---|---|---|
+| **Dedicated Workspace** *(Recommended)* | `git clone https://github.com/ayaankhan18/apex-marketing-os.git` | Full OS (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.github/`) |
+| **Antigravity Global Plugin** | `git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.gemini/config/plugins/apex-marketing-os` *(or `./install.sh --target antigravity-plugin` / `.\install.ps1 -Target antigravity-plugin`)* | Full OS + scoped [`rules/AGENTS.md`](rules/AGENTS.md) + 9 Tier A skills + Tier B bridge |
+| **Claude Code Marketplace** | `/plugin marketplace add ayaankhan18/apex-marketing-os` then `/plugin install apex-marketing-os@apex-skills` | 9 Tier A domain skills via [`.claude-plugin/`](.claude-plugin/marketplace.json) |
+| **1-Command Tier A Installer** *(macOS/Linux/Git Bash)* | `./install.sh --target <agents\|claude\|gemini-config\|gemini\|cursor\|project> [--link]` | Copies or symlinks only the 9 Tier A skills from `skills/` |
+| **1-Command Tier A Installer** *(Windows PowerShell)* | `.\install.ps1 -Target <agents\|claude\|gemini-config\|gemini\|cursor\|project> [-Link]` | Copies or links only the 9 Tier A skills from `skills/` |
+| **Cross-Agent Skills CLI** | `npx skills add ayaankhan18/apex-marketing-os` | Cross-agent skill loader discovery |
 
 #### Option A — Dedicated Workspace (Recommended)
-Clone the repository, install Python dependencies, and open `apex-marketing-os/` in **Antigravity, Claude Code, Cursor, Codex, or Windsurf**. Root entry files ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`SKILL.md`](SKILL.md)) auto-wire the agent into [`ROUTING.md`](ROUTING.md):
+Clone the repository, install Python dependencies, and open `apex-marketing-os/` in **Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, or GitHub Copilot**:
 
 ```bash
 git clone https://github.com/ayaankhan18/apex-marketing-os.git
@@ -114,34 +129,32 @@ cd apex-marketing-os
 pip install -r requirements.txt
 ```
 
-#### Option B — Pull Into Global / Project Agent Skills
-Make `apex-marketing-os` available across all your projects via the Skills CLI or by cloning into your agent's global skills folder:
-
-```bash
-# Cross-agent Skills CLI (Antigravity, Claude Code, Cursor, Codex, Windsurf, etc.)
-npx skills add ayaankhan18/apex-marketing-os
-```
-
-Or clone directly into a specific agent's global skills directory (macOS / Linux — on Windows PowerShell, replace `~` with `$HOME`):
-
-```bash
-# Antigravity
-git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.gemini/antigravity/skills/apex-marketing-os
-
-# Claude Code
-git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.claude/skills/apex-marketing-os
-
-# OpenAI Codex
-git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.codex/skills/apex-marketing-os
-
-# Cursor
-git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.cursor/skills/apex-marketing-os
-```
-
-Then install Python dependencies from inside that cloned folder:
-```bash
-pip install -r requirements.txt
-```
+#### Option B — Global Plugin or Standalone Skills Mode
+- **Antigravity Global Plugin (Recommended for cross-project full OS):**
+  ```powershell
+  # Windows PowerShell
+  git clone https://github.com/ayaankhan18/apex-marketing-os.git "$HOME\.gemini\config\plugins\apex-marketing-os"
+  python -m pip install -r "$HOME\.gemini\config\plugins\apex-marketing-os\requirements.txt"
+  ```
+  ```bash
+  # macOS / Linux
+  git clone https://github.com/ayaankhan18/apex-marketing-os.git ~/.gemini/config/plugins/apex-marketing-os
+  pip install -r ~/.gemini/config/plugins/apex-marketing-os/requirements.txt
+  ```
+  *(Or run `agy plugin install https://github.com/ayaankhan18/apex-marketing-os` — start a new conversation or check **Customizations -> Installed** for the newly added plugin to load.)*
+- **Standalone Global Skills (9 Tier A skills only — preserves Two-Tier boundary):**
+  ```bash
+  # macOS / Linux / Git Bash (add --link to symlink instead of copy)
+  ./install.sh --target gemini-config   # ~/.gemini/config/skills
+  ./install.sh --target claude          # ~/.claude/skills
+  ./install.sh --target cursor          # ~/.cursor/skills
+  ./install.sh --target agents          # ~/.agents/skills
+  ```
+  ```powershell
+  # Windows PowerShell (add -Link to symlink/junction instead of copy)
+  .\install.ps1 -Target gemini-config
+  .\install.ps1 -Target claude
+  ```
 
 ### 2. Verify System Health & Run Full 9-Domain CI
 ```bash
@@ -184,8 +197,15 @@ apex-marketing-os/
 ├── SKILL.md                         # Root orchestrator entry (single-skill loaders & Readme Studio)
 ├── AGENTS.md                        # Universal agent pointer (Antigravity, Cursor, Codex, Windsurf, Copilot)
 ├── CLAUDE.md                        # Claude Code entry pointer
+├── GEMINI.md                        # Gemini CLI / Antigravity root pointer (@AGENTS.md)
 ├── ROUTING.md                       # Master intent-to-skill dispatch switchboard
 ├── plugin.json                      # Plugin metadata, keywords & suggested slash prompts (v1.0.0)
+├── install.sh                       # Cross-agent 1-command installer (macOS / Linux / Git Bash)
+├── install.ps1                      # Cross-agent 1-command installer (Windows PowerShell)
+├── .claude-plugin/                  # Claude Code marketplace & plugin manifests (plugin.json + marketplace.json)
+├── .cursor/rules/                   # On-demand Cursor rule pointer (apex-marketing-os.mdc)
+├── .github/                         # GitHub Copilot repository pointer (copilot-instructions.md)
+├── rules/                           # Scoped Antigravity Global Plugin adapter (rules/AGENTS.md)
 ├── skills/                          # Tier A — 9 brand-agnostic marketing domain skills
 │   ├── apex-ads/                    # Paid ads (Meta, Google RSA/PMax, TikTok, LinkedIn) & Fahm CFO reporting
 │   ├── apex-blog/                   # 2,500+ word SEO & AEO/GEO pillar production + JSON-LD schema

@@ -23,10 +23,12 @@ import json
 import argparse
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
 
 PLATFORM_LIMITS = {
@@ -298,7 +300,7 @@ def extract_metric_claims(text):
     return sorted(list(set(claims)))
 
 
-def load_memory_feedback_rules(brand_slug=None, base_dir="."):
+def load_memory_feedback_rules(brand_slug=None, base_dir=REPO_ROOT):
     """Loads active BANNED_PHRASE and MANDATORY_INCLUDE rules from feedback_log.jsonl."""
     actual_slug = brand_slug if (brand_slug and brand_slug != "default") else get_active_brand(base_dir)
     if not actual_slug:
@@ -583,7 +585,7 @@ def check_ad_policy_compliance(draft_text, platform):
     }
 
 
-def validate(draft_text, platform=None, ledger_path=None, custom_banned=None, brand_slug=None, base_dir="."):
+def validate(draft_text, platform=None, ledger_path=None, custom_banned=None, brand_slug=None, base_dir=REPO_ROOT):
     results = {
         "passed": True,
         "content_quality": {"passed": True},

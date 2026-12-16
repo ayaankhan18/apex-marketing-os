@@ -20,7 +20,8 @@ import argparse
 import re
 from datetime import datetime
 
-BENCHMARK_DIR = os.path.join("skills", "apex-strategy", "benchmarks")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BENCHMARK_DIR = os.path.join(REPO_ROOT, "skills", "apex-strategy", "benchmarks")
 INDEX_PATH = os.path.join(BENCHMARK_DIR, "INDEX.md")
 
 def extract_pptx(pptx_path):

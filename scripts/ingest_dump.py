@@ -61,6 +61,8 @@ def get_unique_destination_path(dest_path, planned_set=None):
 
 from datetime import datetime
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Windows console UTF-8 safety
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -72,7 +74,7 @@ if hasattr(sys.stdout, "reconfigure"):
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return "unassigned"
 
 try:
@@ -317,7 +319,7 @@ def extract_blog_markdown_and_images(content, blog_slug, dest_blog_dir):
     return updated_content
 
 
-def run_dump_ingestion(user_dir=None, brand_slug=None, base_dir=".", dry_run=False, generate_manifest_only=False):
+def run_dump_ingestion(user_dir=None, brand_slug=None, base_dir=REPO_ROOT, dry_run=False, generate_manifest_only=False):
     """
     Main ingestion execution: content-aware inspection, batch clustering,
     manifest generation, atomic moves, transaction logging, and rollback support.
@@ -566,7 +568,7 @@ def run_dump_ingestion(user_dir=None, brand_slug=None, base_dir=".", dry_run=Fal
     return executed_moves
 
 
-def rollback_intake(intake_id=None, brand_slug=None, base_dir="."):
+def rollback_intake(intake_id=None, brand_slug=None, base_dir=REPO_ROOT):
     """
     Rollback Engine: Reverses any intake transaction, moving files back
     to dumping reference all/ with their original filenames.

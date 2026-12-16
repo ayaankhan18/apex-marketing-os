@@ -34,6 +34,7 @@ def validate_slug(slug):
 import re
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACTIVE_BRAND_FILE = os.path.join("brands", ".active_brand.json")
 
 BANNED_CLICHES = [
@@ -56,7 +57,7 @@ BANNED_CLICHES = [
     "dive deep",
 ]
 
-def get_active_brand(base_dir="."):
+def get_active_brand(base_dir=REPO_ROOT):
     cfg = os.path.join(base_dir, ACTIVE_BRAND_FILE)
     if os.path.exists(cfg):
         try:
@@ -76,7 +77,7 @@ def get_active_brand(base_dir="."):
                 return item
     return None
 
-def set_active_brand(brand_slug, base_dir=".", force=False):
+def set_active_brand(brand_slug, base_dir=REPO_ROOT, force=False):
     try:
         brand_slug = validate_slug(brand_slug)
     except ValueError as e:
@@ -115,7 +116,7 @@ def set_active_brand(brand_slug, base_dir=".", force=False):
     sync_user_workspace_shelves(base_dir)
     return True
 
-def list_brands(base_dir="."):
+def list_brands(base_dir=REPO_ROOT):
     brands_root = os.path.join(base_dir, "brands")
     if not os.path.exists(brands_root):
         print("No brands directory found.", file=sys.stderr)
@@ -140,7 +141,7 @@ def list_brands(base_dir="."):
             })
     return brands
 
-def get_tool_preferences(brand_slug, base_dir="."):
+def get_tool_preferences(brand_slug, base_dir=REPO_ROOT):
     """Returns the tool_preferences dictionary from settings.json."""
     settings_file = os.path.join(base_dir, "brands", brand_slug, "settings.json")
     if not os.path.exists(settings_file):
@@ -153,7 +154,7 @@ def get_tool_preferences(brand_slug, base_dir="."):
         return {}
 
 
-def set_tool_preference(brand_slug, key, value, base_dir="."):
+def set_tool_preference(brand_slug, key, value, base_dir=REPO_ROOT):
     """Updates a tool preference in settings.json for the specified brand."""
     try:
         brand_slug = validate_slug(brand_slug)
@@ -193,7 +194,7 @@ def set_tool_preference(brand_slug, key, value, base_dir="."):
     return True
 
 
-def get_brand_info(brand_slug, base_dir="."):
+def get_brand_info(brand_slug, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_slug)
     if not os.path.exists(brand_dir):
         return None
@@ -306,7 +307,7 @@ def get_brand_info(brand_slug, base_dir="."):
         "is_active": (brand_slug == get_active_brand(base_dir))
     }
 
-def sync_user_workspace_shelves(base_dir="."):
+def sync_user_workspace_shelves(base_dir=REPO_ROOT):
     """Ensures external user workspace has shelves for all registered brands."""
     bridge_script = os.path.join(base_dir, "scripts", "bridge_user_workspace.py")
     if os.path.exists(bridge_script):
@@ -331,7 +332,7 @@ def sync_user_workspace_shelves(base_dir="."):
             pass
     return None
 
-def create_brand(brand_slug, brand_name, base_dir="."):
+def create_brand(brand_slug, brand_name, base_dir=REPO_ROOT):
     try:
         brand_slug = validate_slug(brand_slug)
     except ValueError as e:
@@ -405,7 +406,7 @@ def create_brand(brand_slug, brand_name, base_dir="."):
 
     return True
 
-def audit_brand(brand_slug, base_dir="."):
+def audit_brand(brand_slug, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_slug)
     if not os.path.exists(brand_dir):
         print(f"Error: Brand '{brand_slug}' does not exist at {brand_dir}", file=sys.stderr)
@@ -579,7 +580,7 @@ def audit_brand(brand_slug, base_dir="."):
     print("=" * 64)
     return True
 
-def export_brand(brand_slug, base_dir="."):
+def export_brand(brand_slug, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_slug)
     if not os.path.exists(brand_dir):
         print(f"Error: Brand '{brand_slug}' not found at {brand_dir}", file=sys.stderr)
@@ -693,7 +694,7 @@ Or tell the AI in chat:
     print("=" * 64)
     return True
 
-def export_all_brands(base_dir="."):
+def export_all_brands(base_dir=REPO_ROOT):
     brands = list_brands(base_dir)
     if not brands:
         print("No registered brands found to export.", file=sys.stderr)
@@ -703,7 +704,7 @@ def export_all_brands(base_dir="."):
         export_brand(b["slug"], base_dir)
     return True
 
-def import_brand(source_path_or_slug, base_dir="."):
+def import_brand(source_path_or_slug, base_dir=REPO_ROOT):
     bridge_script = os.path.join(base_dir, "scripts", "bridge_user_workspace.py")
     ws_dir = os.path.join(os.path.expanduser("~"), "Downloads", "Apex User")
     if os.path.exists(bridge_script):
@@ -824,7 +825,7 @@ def main():
     parser.add_argument("--brand", type=str, help="Target brand slug (defaults to active brand)")
     args = parser.parse_args()
 
-    base_dir = "."
+    base_dir = REPO_ROOT
 
     if args.add_product or args.list_products:
         target_brand = args.brand or get_active_brand(base_dir)

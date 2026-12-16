@@ -53,23 +53,25 @@ def validate_url(url):
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return "default"
 
-def get_training_ref_root(base_dir="."):
+def get_training_ref_root(base_dir=REPO_ROOT):
     primary = os.path.join(base_dir, ".agents", "training-references")
     if os.path.exists(primary):
         return primary
     legacy = os.path.join(base_dir, "references")
     return legacy if os.path.exists(legacy) else primary
 
-def get_cache_root(base_dir="."):
+def get_cache_root(base_dir=REPO_ROOT):
     return os.path.join(get_training_ref_root(base_dir), ".cache")
 
-CACHE_ROOT = os.path.join(".agents", "training-references", ".cache")
+CACHE_ROOT = os.path.join(REPO_ROOT, ".agents", "training-references", ".cache")
 
 # ---------------------------------------------------------------------------
 # Extensible File Handler Registry (Static Docs)
@@ -793,7 +795,7 @@ def compute_file_hash(file_path):
             buf = f.read(65536)
     return hasher.hexdigest()
 
-def get_cache_path(file_path_or_url, channel="social", brand=None, base_dir="."):
+def get_cache_path(file_path_or_url, channel="social", brand=None, base_dir=REPO_ROOT):
     if file_path_or_url.startswith("http://") or file_path_or_url.startswith("https://"):
         slug = re.sub(r'[^a-zA-Z0-9]', '_', file_path_or_url)[:60]
         filename = f"url_{slug}.cache.json"
@@ -836,7 +838,7 @@ def is_card_expired(card, default_idle_days=15):
     except Exception:
         return False
 
-def ingest_file(file_path, channel=None, brand_slug=None, mode="auto", force=False, sync_claims=False, ephemeral=False, base_dir="."):
+def ingest_file(file_path, channel=None, brand_slug=None, mode="auto", force=False, sync_claims=False, ephemeral=False, base_dir=REPO_ROOT):
     if not os.path.exists(file_path):
         print(f"Error: File '{file_path}' does not exist.", file=sys.stderr)
         return None
@@ -910,7 +912,7 @@ def ingest_file(file_path, channel=None, brand_slug=None, mode="auto", force=Fal
 
     return card
 
-def ingest_url_target(url, channel="brand", brand_slug=None, mode="auto", ttl_days=None, force=False, sync_claims=False, ephemeral=False, base_dir="."):
+def ingest_url_target(url, channel="brand", brand_slug=None, mode="auto", ttl_days=None, force=False, sync_claims=False, ephemeral=False, base_dir=REPO_ROOT):
     try:
         validate_url(url)
     except ValueError as ve:
@@ -1015,7 +1017,7 @@ def ingest_url_target(url, channel="brand", brand_slug=None, mode="auto", ttl_da
 
     return card
 
-def sync_stats_to_claims_ledger(metrics_list, source_name, base_dir=".", brand=None):
+def sync_stats_to_claims_ledger(metrics_list, source_name, base_dir=REPO_ROOT, brand=None):
     active = brand or get_active_brand(base_dir)
     if not active or active == "unassigned":
         return
@@ -1067,7 +1069,7 @@ def sync_stats_to_claims_ledger(metrics_list, source_name, base_dir=".", brand=N
             json.dump(claims_doc, f, indent=2)
         print(f"  [CLAIMS SYNC] Staged {added} new metrics into brands/{brand}/claims_ledger.json (public_approved: False)")
 
-def clear_cache(channel=None, url=None, base_dir="."):
+def clear_cache(channel=None, url=None, base_dir=REPO_ROOT):
     target_dir = os.path.join(base_dir, CACHE_ROOT)
     
     # Specific URL deletion
@@ -1100,7 +1102,7 @@ def clear_cache(channel=None, url=None, base_dir="."):
                 count += 1
     print(f"Successfully cleared {count} cached semantic card(s).")
 
-def prune_idle_cache(max_idle_days=15, base_dir="."):
+def prune_idle_cache(max_idle_days=15, base_dir=REPO_ROOT):
     """
     Evicts cold, abandoned cache entries untouched for >max_idle_days.
     Frequently used cards stay active; unvisited cards are pruned.
@@ -1162,7 +1164,7 @@ def prune_idle_cache(max_idle_days=15, base_dir="."):
         print(f"Cache check clean: All cards and temporary files active within the last {max_idle_days} days.")
     return pruned
 
-def list_cache(base_dir="."):
+def list_cache(base_dir=REPO_ROOT):
     target_dir = os.path.join(base_dir, CACHE_ROOT)
     if not os.path.exists(target_dir):
         print("No cache directory found.")
@@ -1236,7 +1238,7 @@ def list_cache(base_dir="."):
     print(f"Total: {total_cards} cards | Combined Memory Footprint: ~{total_tokens} tokens")
     print("==========================================================================================")
 
-def update_reference_index(base_dir="."):
+def update_reference_index(base_dir=REPO_ROOT):
     """
     Compiles and updates .agents/training-references/INDEX.md as a high-depth semantic intelligence ledger.
     Adheres strictly to Rule 10 (Quality-First Protocol): zero superficial compression,
@@ -1340,7 +1342,7 @@ def update_reference_index(base_dir="."):
         if guide_links:
             out.write("- " + " · ".join(guide_links) + "\n")
 
-def ingest_all_references(base_dir=".", force=False, sync_claims=False):
+def ingest_all_references(base_dir=REPO_ROOT, force=False, sync_claims=False):
     ref_root = get_training_ref_root(base_dir)
     if not os.path.exists(ref_root):
         print(f"No references directory found at {ref_root}.")
@@ -1381,7 +1383,7 @@ def main():
     parser.add_argument("--sync-index", action="store_true", help="Compile and update INDEX.md catalog")
 
     args = parser.parse_args()
-    base_dir = "."
+    base_dir = REPO_ROOT
 
     if args.sync_index:
         update_reference_index(base_dir)

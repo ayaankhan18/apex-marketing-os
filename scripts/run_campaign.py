@@ -26,12 +26,14 @@ import json
 import argparse
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand, get_brand_info
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
-    def get_brand_info(slug, base_dir="."):
+    def get_brand_info(slug, base_dir=REPO_ROOT):
         return {"name": slug, "slug": slug} if slug else None
 
 try:
@@ -50,7 +52,7 @@ def slugify(text):
     return re.sub(r'[\s_-]+', '-', clean) or "campaign"
 
 
-def load_brand_context(brand_slug, base_dir="."):
+def load_brand_context(brand_slug, base_dir=REPO_ROOT):
     brand_dir = os.path.join(base_dir, "brands", brand_slug)
     context = {
         "brand_slug": brand_slug,
@@ -93,7 +95,7 @@ def load_brand_context(brand_slug, base_dir="."):
     return context
 
 
-def prepare_campaign_contract(topic, brand_slug=None, base_dir=".", dry_run=False):
+def prepare_campaign_contract(topic, brand_slug=None, base_dir=REPO_ROOT, dry_run=False):
     active_brand = brand_slug or get_active_brand(base_dir) or "unassigned"
     brand_context = load_brand_context(active_brand, base_dir)
     brand_name = brand_context["brand_name"]
@@ -181,7 +183,7 @@ def prepare_campaign_contract(topic, brand_slug=None, base_dir=".", dry_run=Fals
     return project_dir
 
 
-def finalize_campaign_deliverables(topic, brand_slug=None, base_dir="."):
+def finalize_campaign_deliverables(topic, brand_slug=None, base_dir=REPO_ROOT):
     active_brand = brand_slug or get_active_brand(base_dir) or "unassigned"
     topic_slug = slugify(topic)
     project_slug = topic_slug
@@ -244,9 +246,9 @@ def main():
 
     args = parser.parse_args()
     if args.finalize:
-        finalize_campaign_deliverables(args.topic, brand_slug=args.brand, base_dir=".")
+        finalize_campaign_deliverables(args.topic, brand_slug=args.brand, base_dir=REPO_ROOT)
     else:
-        prepare_campaign_contract(args.topic, brand_slug=args.brand, base_dir=".", dry_run=args.dry_run)
+        prepare_campaign_contract(args.topic, brand_slug=args.brand, base_dir=REPO_ROOT, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

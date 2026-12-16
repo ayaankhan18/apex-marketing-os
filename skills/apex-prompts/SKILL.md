@@ -8,7 +8,7 @@ metadata:
 
 # Apex Prompt Architecture Operating System
 
-A universal meta-cognitive prompt engineering operating system. It does not write casual or generic prompts — it deterministically architectures production-grade, hardened system prompts, multimodal prompts, and task instructions across any professional domain. It supports dual variable modes: **Interactive Mode** (asking 1–3 targeted questions to users) and **Template Mode** (`{{mustache}}` parameters for agents). Finished deliverables save directly to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<name>.md` (with internal test sandbox in `.agents/training-output/<brand_slug>/<project_slug>/prompts/`). Creator training exemplars reside in `.agents/training-references/prompts/`.
+A universal meta-cognitive prompt engineering operating system. It does not write casual or generic prompts — it deterministically architectures production-grade, hardened system prompts, multimodal prompts, and task instructions across any professional domain. It supports dual variable modes: **Interactive Mode** (asking 1–3 targeted questions to users) and **Template Mode** (`{{mustache}}` parameters for agents). For branded/marketing work, deliverables save to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<name>.md` (with internal test sandbox in `.agents/training-output/<brand_slug>/<project_slug>/prompts/`). For standalone non-brand or software engineering prompts, deliver directly inline (and optionally save to the active project workspace without requiring a brand container). Creator training exemplars reside in `.agents/training-references/prompts/`.
 
 ## Contents
 - [Autonomous Natural Language Intent Triggers (Zero-Command Execution)](#autonomous-natural-language-intent-triggers-zero-command-execution)
@@ -109,10 +109,9 @@ tools/
 ## Always True, Regardless of Workflow
 
 1. **The Interactive Probing Rule:** When a human user gives a brief prompt request, ask 1–3 diagnostic questions (Domain/Role, Core Transformation, Platform/Model Target). Never assume or restrict to marketing.
-2. **The Gated Delivery Rule (Strict Protocol):**
-   - Present the prompt's **strategic architecture** (Role, Core Mechanism, Negative Constraints, Output Schema) in chat first.
-   - Do **NOT** prematurely dump the full prompt code block.
-   - Deliver the full copy-pasteable Markdown prompt block **ONLY when explicitly requested** (*"give me the prompt"*, *"show the prompt"*).
+2. **Direct Delivery Default (Requirements-Clear Protocol):**
+   - Once core requirements are clear (either on Turn 1 or after 1–3 probing / `/grill-me` alignment questions), deliver a concise **strategic architecture summary** (Role, Core Mechanism, Negative Constraints, Output Schema) **alongside the complete, ready-to-copy Markdown prompt block** right away.
+   - Only pause with a preview-only outline if the user explicitly asks to review the architecture before generating the prompt.
 3. **Platform Targeting Standard (Dedicated vs. Universal):**
    - If the user specifies a tool (e.g. Antigravity, Cursor, ChatGPT, Claude), apply that tool's dedicated playbook under `platforms/<tier>/<tool>.md`.
    - If the user asks for a prompt that **"works for all AI models"** or does not specify, route to `platforms/<tier>/universal.md` (clean Markdown headers, universal XML tags, zero platform-specific syntax).
@@ -124,7 +123,9 @@ tools/
    - Any new prompt dropped in `inbox/` requires Pass 1 + Pass 2 analysis and **mandatory human approval** before locking into the vault.
 6. **Auto-Wired `apex-simulation` Red-Team & Multi-Brand Guard (Pre-Save Gate):**
    - Before saving any production system prompt, subagent instruction, or multimodal image/video prompt, run an automatic internal **`apex-simulation` Compliance & Skeptical Buyer Stress-Test** (`workflows/stress-test.md` + `skills/apex-simulation/personas/compliance.md`) to close hallucination loopholes and verify that any brand-specific tokens (`brands/<brand_slug>/assets/logo.png`, `~/Downloads/Apex User/reference/<brand_slug>/products/products.json`) belong strictly to the active `<brand_slug>`.
-7. **Save Deliverables Upfront:** Save finished prompts directly in `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<name>.md` (with internal test sandbox in `../../.agents/training-output/<brand_slug>/<project_slug>/prompts/<name>.md`). Provide a direct clickable link to `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/`.
+7. **Context-Aware Persistence:**
+   - **Marketing / Branded Mode:** Save finished prompts in `~/Downloads/Apex User/outputs/<brand_slug>/<project_slug>/prompts/<name>.md` (with internal test sandbox in `../../.agents/training-output/<brand_slug>/<project_slug>/prompts/<name>.md`) and provide a clickable link.
+   - **Non-Brand / Engineering Mode:** Deliver the ready-to-copy prompt block inline in chat (no brand onboarding or `outputs/<brand_slug>/` directory required unless the user asks to save to a file).
 8. **Skill Governance:** All changes and decisions are logged in `../../governance/apex-prompts/`.
 
 ---
@@ -135,5 +136,6 @@ tools/
 
 ## Anti-Patterns
 
-- Never dump an unrequested wall-of-text prompt without confirming strategic variables unless the user explicitly asks for the prompt immediately.
+- Never force marketing vocabulary (`ICP`, `Offer`) or `outputs/<brand_slug>/` onto standalone engineering, research, or general-purpose prompts.
+- Never withhold a ready prompt behind an extra confirmation turn once requirements are already aligned.
 - Never mutate locked vault prompts in `.agents/prompt-library/vault/` directly.

@@ -69,7 +69,15 @@ apex-marketing-os/
 ├── SKILL.md                                 # Root Orchestrator Entry Point (Single-Skill Loaders & Readme Studio)
 ├── AGENTS.md                                # Thin Cross-Agent Entry Pointer (Antigravity, Cursor, Codex, Windsurf)
 ├── CLAUDE.md                                # Thin Claude Code Entry Pointer
+├── GEMINI.md                                # Thin Gemini CLI / Antigravity Entry Pointer (@AGENTS.md)
 ├── ROUTING.md                               # Master Intent-to-Skill Switchboard
+├── plugin.json                              # Root / Antigravity Plugin Manifest (v1.0.0)
+├── install.sh                               # Cross-Agent 1-Command Installer (macOS / Linux / Git Bash)
+├── install.ps1                              # Cross-Agent 1-Command Installer (Windows PowerShell)
+├── .claude-plugin/                          # Claude Code Marketplace & Plugin Manifests (plugin.json + marketplace.json)
+├── .cursor/rules/                           # On-Demand Cursor Rule Pointer (apex-marketing-os.mdc)
+├── .github/                                 # GitHub Copilot Repository Pointer (copilot-instructions.md)
+├── rules/                                   # Scoped Antigravity Global Plugin Adapter (rules/AGENTS.md)
 ├── LICENSE                                  # Apache License 2.0 (Copyright 2026 Ayan Khan)
 ├── NOTICE                                   # Attribution & trademark notice (Apache-2.0 Section 4(d))
 │
@@ -178,7 +186,7 @@ apex-marketing-os/
 │   │   └── templates/ppt-templates/         # Native 16:9 widescreen PowerPoint templates (.pptx)
 │   │
 │   ├── apex-prompts/                        # High-Performance Meta-Prompt Engineering
-│   │   ├── SKILL.md                         # Prompt Engineer Router & Gated Delivery Rule
+│   │   ├── SKILL.md                         # Prompt Engineer Router & Direct Delivery Default
 │   │   ├── engine/                          # 5-Stage Chain of Thought & Meta-Prompting Engine
 │   │   ├── templates/                       # Few-shot schema enforcement & negative guardrails
 │   │   ├── guardrails/                      # Anti-pattern filters & token compression algorithms
@@ -445,7 +453,7 @@ Every sovereign engine in Apex Marketing OS is documented with its own standalon
 | **[`docs/email.md`](email.md)** | `skills/apex-email` | Lifecycle flows, launches, newsletters, B2B cold outbound, ESP MCP ladder, deliverability audits, and hard no-auto-send safety. |
 | **[`docs/ads.md`](ads.md)** | `skills/apex-ads` | Meta, Google RSA/PMax, TikTok UGC, LinkedIn B2B ads, Fahm (`fahm.scribenovo.com`) unit-economics reporting, and hard zero-spend guardrails. |
 | **[`docs/blog.md`](blog.md)** | `skills/apex-blog` | Two-branch writing engine, Ayan Mode cognitive thinking, separated JSON-LD `schema.json`, and AEO/GEO optimization. |
-| **[`docs/prompts.md`](prompts.md)** | `skills/apex-prompts` | 6-pillar production prompts, gated delivery rule, platform specs, and immutable vault governance. |
+| **[`docs/prompts.md`](prompts.md)** | `skills/apex-prompts` | 6-pillar production prompts (conditional `<examples>`), Direct Delivery default, platform specs, and immutable vault governance. |
 | **[`docs/simulation.md`](simulation.md)** | `skills/apex-simulation` | 5-persona Expert Deliberation Council & universal Pre-Save Quality Gate. |
 | **[`docs/interact.md`](interact.md)** | `.agents/skills/apex-interact` | Inter-skill handoff contracts, dynamic prompt dispatch, and 6-tier Evidence Hierarchy arbitration. |
 | **[`docs/cli_reference.md`](cli_reference.md)** | `scripts/` | Comprehensive flag reference and argument specs for all 24 CLI automation engines. |

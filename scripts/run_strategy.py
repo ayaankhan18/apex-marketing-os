@@ -31,12 +31,14 @@ import json
 import argparse
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand, get_brand_info
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return None
-    def get_brand_info(slug, base_dir="."):
+    def get_brand_info(slug, base_dir=REPO_ROOT):
         return {"name": slug, "slug": slug} if slug else None
 
 try:
@@ -61,7 +63,7 @@ def slugify(text):
     return re.sub(r'[\s_-]+', '-', clean)
 
 
-def load_cached_strategy_intelligence(brand_slug, base_dir="."):
+def load_cached_strategy_intelligence(brand_slug, base_dir=REPO_ROOT):
     """Loads semantic reference cards strictly scoped to the active brand."""
     primary_cache = os.path.join(base_dir, ".agents", "training-references", ".cache")
     legacy_cache = os.path.join(base_dir, "references", ".cache")
@@ -127,7 +129,7 @@ def load_cached_strategy_intelligence(brand_slug, base_dir="."):
     }
 
 
-def load_memory_rules(brand_slug, base_dir="."):
+def load_memory_rules(brand_slug, base_dir=REPO_ROOT):
     """Loads learned feedback rules and banned phrases for the active brand."""
     feedback_file = os.path.join(base_dir, "brands", brand_slug, "memory", "feedback_log.jsonl")
     banned_phrases = []
@@ -171,7 +173,7 @@ def infer_category(topic_text, client_brief=""):
     return "d2c"
 
 
-def resolve_category_benchmarks(category, base_dir="."):
+def resolve_category_benchmarks(category, base_dir=REPO_ROOT):
     """Resolves relevant benchmark case studies and category playbooks."""
     benchmark_map = {
         "d2c": [
@@ -197,7 +199,7 @@ def resolve_category_benchmarks(category, base_dir="."):
     return [os.path.join(base_dir, b) for b in benchmarks], os.path.join(base_dir, playbook)
 
 
-def prepare_strategy_contract(topic, brand_slug=None, brief_file=None, category=None, mode="action", approve=True, base_dir="."):
+def prepare_strategy_contract(topic, brand_slug=None, brief_file=None, category=None, mode="action", approve=True, base_dir=REPO_ROOT):
     """
     Mode 1: Prepares the workspace container and compiles execution-contract.json.
     Antigravity reads this contract to perform in-chat cognitive synthesis.
@@ -391,7 +393,7 @@ def prepare_strategy_contract(topic, brand_slug=None, brief_file=None, category=
     }
 
 
-def finalize_strategy_deliverables(topic, brand_slug=None, category=None, pptx=True, palette="default", base_dir="."):
+def finalize_strategy_deliverables(topic, brand_slug=None, category=None, pptx=True, palette="default", base_dir=REPO_ROOT):
     """
     Mode 2: Validates synthesized strategy deliverables and compiles PowerPoint deck.
     """
@@ -551,7 +553,7 @@ def main():
     parser.add_argument("--palette", default="default", help="PowerPoint corporate palette")
     parser.add_argument("--prepare", action="store_true", help="Force Mode 1: Prepare workspace and compile execution contract")
     parser.add_argument("--finalize", action="store_true", help="Force Mode 2: Validate deliverables and compile PPTX")
-    parser.add_argument("--base-dir", default=".", help="Base workspace directory")
+    parser.add_argument("--base-dir", default=REPO_ROOT, help="Base workspace directory")
 
     args = parser.parse_args()
 

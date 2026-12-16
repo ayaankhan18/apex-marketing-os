@@ -22,12 +22,14 @@ import argparse
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from manage_brand import get_active_brand, get_brand_info, validate_slug
 except ImportError:
-    def get_active_brand(base_dir="."):
+    def get_active_brand(base_dir=REPO_ROOT):
         return "unassigned"
-    def get_brand_info(slug, base_dir="."):
+    def get_brand_info(slug, base_dir=REPO_ROOT):
         return {"name": slug, "slug": slug}
     def validate_slug(slug):
         if not slug or not re.match(r'^[a-zA-Z0-9_\-]+$', slug):
@@ -257,7 +259,7 @@ def synthesize_angle_bank(topic, voc_data, competitor_info):
     ]
     return angles
 
-def run_research(topic, brand_slug="unassigned", reviews_path=None, competitor=None, engine="native", output_dir=None, base_dir="."):
+def run_research(topic, brand_slug="unassigned", reviews_path=None, competitor=None, engine="native", output_dir=None, base_dir=REPO_ROOT):
     """Executes the complete forensic research pipeline."""
     brand_slug = validate_slug(brand_slug or "unassigned")
     topic_slug = re.sub(r'[^a-zA-Z0-9_\-]+', '-', topic.lower()).strip('-')

@@ -30,14 +30,16 @@ import json
 import shutil
 import argparse
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 try:
     from ingest_reference import update_reference_index
 except ImportError:
-    def update_reference_index(base_dir="."):
+    def update_reference_index(base_dir=REPO_ROOT):
         pass
 
 
-def purge_workspace(base_dir=".", dry_run=False, keep_brands=False, git_ready=False):
+def purge_workspace(base_dir=REPO_ROOT, dry_run=False, keep_brands=False, git_ready=False):
     print("=" * 70)
     print(" 🧹 APEX PRODUCTION RESET & WORKSPACE PURGE ENGINE")
     print("=" * 70)
@@ -200,7 +202,7 @@ def main():
     parser.add_argument("--git-ready", action="store_true", help="Full release cleanup: runs --all, removes .readme-session.json, and verifies self_heal invariants")
     parser.add_argument("--keep-brands", action="store_true", help="Keep onboarded brands in brands/ while purging outputs and caches")
     parser.add_argument("--dry-run", action="store_true", help="Preview deletions without modifying disk")
-    parser.add_argument("--root", default=".", help="Root workspace directory")
+    parser.add_argument("--root", default=REPO_ROOT, help="Root workspace directory")
     args = parser.parse_args()
 
     if not args.all and not args.git_ready and not args.dry_run:
